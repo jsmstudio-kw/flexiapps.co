@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0ff"/><stop offset="1" stop-color="#1a5fe8"/></linearGradient>
+ <radialGradient id="glow" cx="0.5" cy="0.15" r="0.8"><stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="1" stop-color="#000000" stop-opacity="0.08"/></linearGradient>
+ <filter id="sh" x="-30%" y="-60%" width="160%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0a2a7a" flood-opacity="0.35"/></filter>
+</defs>
+<rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+<rect width="1024" height="1024" rx="228" fill="url(#glow)"/>
+<g transform="translate(22 0)">
+<g transform="translate(400.0 520.0) rotate(90.0)" filter="url(#sh)">
+  <rect x="-272.0" y="-52.0" width="544.0" height="104" rx="52.0" fill="#00C853" fill-opacity="0.9"/>
+  <rect x="-272.0" y="-52.0" width="544.0" height="104" rx="52.0" fill="url(#gloss)"/>
+  <rect x="-269.0" y="-49.0" width="538.0" height="98" rx="49.0" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>
+</g>
+<g transform="translate(530.0 300.0) rotate(0.0)" filter="url(#sh)">
+  <rect x="-182.0" y="-52.0" width="364.0" height="104" rx="52.0" fill="#FFC107" fill-opacity="0.9"/>
+  <rect x="-182.0" y="-52.0" width="364.0" height="104" rx="52.0" fill="url(#gloss)"/>
+  <rect x="-179.0" y="-49.0" width="358.0" height="98" rx="49.0" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>
+</g>
+<g transform="translate(505.0 520.0) rotate(0.0)" filter="url(#sh)">
+  <rect x="-157.0" y="-52.0" width="314.0" height="104" rx="52.0" fill="#FF3D3D" fill-opacity="0.9"/>
+  <rect x="-157.0" y="-52.0" width="314.0" height="104" rx="52.0" fill="url(#gloss)"/>
+  <rect x="-154.0" y="-49.0" width="308.0" height="98" rx="49.0" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>
+</g>
+</g></svg>
