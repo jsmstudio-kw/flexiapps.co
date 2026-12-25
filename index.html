@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فلكسي | Flexi — ألعاب للجوال</title>
-<meta name="description" content="فلكسي ستوديو ألعاب كويتي يصنع ألعاب خفيفة وممتعة للجوال: عتوي، حلاو، بيت جدنا وأكثر.">
+<title>فلكسي | Flexi — تطبيقات وألعاب</title>
+<meta name="description" content="فلكسي شركة برمجيات كويتية تصنع تطبيقات وألعاب للجوال: عتوي، حلاو، بيت جدنا وأكثر.">
 <meta property="og:title" content="فلكسي | Flexi">
-<meta property="og:description" content="ألعاب خفيفة تونّسك">
+<meta property="og:description" content="تطبيقات وألعاب للجوال">
 <meta property="og:image" content="https://flexiapps.co/apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,22 +51,38 @@ h2{font-family:'Lalezar',sans-serif;font-weight:400;font-size:42px;text-align:ce
 .about p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 18px}
 footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 footer a{color:var(--ink);font-weight:700}
+.what{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.w{background:#fff;border-radius:26px;padding:26px;text-align:center;box-shadow:0 10px 30px #14213d14}
+.w .e{font-size:44px}
+.w h3{font-family:'Lalezar',sans-serif;font-weight:400;font-size:30px;margin:6px 0 4px}
+.w p{color:var(--muted);font-weight:600}
+h3.cat{font-family:'Lalezar',sans-serif;font-weight:400;font-size:28px;margin:0 0 16px}
+.soonapps{margin-top:22px;background:#fff;border:2px dashed #14213d33;border-radius:26px;padding:22px;text-align:center;font-weight:800;color:var(--muted)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a href="#"><img src="img/flexi.png" alt="Flexi"></a>
-  <nav><a href="#games">ألعابنا</a><a href="#about">تواصل</a></nav>
+  <nav><a href="#what">شنو نسوي</a><a href="#games">منتجاتنا</a><a href="#about">تواصل</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
   <img src="img/flexi.png" alt="فلكسي">
-  <h1>ألعاب خفيفة.. تونّسك 🎮</h1>
-  <p>فلكسي ستوديو ألعاب كويتي. نسوي ألعاب بسيطة وممتعة للجوال، تناسب كل العايلة.</p>
-  <a class="btn" href="#games">شوف ألعابنا</a>
+  <h1>تطبيقات وألعاب.. بسيطة وممتعة ✨</h1>
+  <p>فلكسي شركة برمجيات كويتية. نصمم ونطوّر تطبيقات وألعاب للجوال، سهلة الاستخدام وتناسب الكل.</p>
+  <a class="btn" href="#games">شوف منتجاتنا</a>
   <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">انستقرام</a>
 </div></section>
+<section id="what"><div class="wrap">
+  <h2>شنو نسوي</h2>
+  <div class="what">
+    <div class="w"><div class="e">🎮</div><h3>ألعاب</h3><p>ألعاب خفيفة وممتعة للجوال، تناسب كل الأعمار.</p></div>
+    <div class="w"><div class="e">📱</div><h3>تطبيقات</h3><p>تطبيقات بسيطة ومفيدة تسهّل يومك.</p></div>
+    <div class="w"><div class="e">🌍</div><h3>للكل</h3><p>على آيفون وأندرويد، بالعربي وبتصميم سهل.</p></div>
+  </div>
+</div></section>
 <section id="games"><div class="wrap">
-  <h2>ألعابنا</h2>
+  <h2>منتجاتنا</h2>
+  <h3 class="cat">🎮 ألعاب</h3>
   <div class="games">
     <div class="game atwi"><span class="pill">متوفرة الحين</span>
       <img class="icon" src="img/atwi.png" alt="عتوي">
@@ -89,6 +105,8 @@ footer a{color:var(--ink);font-weight:700}
       <div class="soon">قريباً على المتاجر ✨</div>
     </div>
   </div>
+  <h3 class="cat" style="margin-top:34px">📱 تطبيقات</h3>
+  <div class="soonapps">تطبيقات جديدة جاية قريباً ✨</div>
 </div></section>
 <section id="about"><div class="wrap"><div class="about">
   <h2>تواصل معنا</h2>
