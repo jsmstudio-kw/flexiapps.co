@@ -3,144 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فلكسي | Flexi — ألعاب خليجية</title>
-<meta name="description" content="فلكسي ستوديو ألعاب كويتي يصنع ألعاب خفيفة وممتعة بروح خليجية. عتوي، حلاو، بيت جدنا وأكثر.">
+<title>فلكسي | Flexi — ألعاب للجوال</title>
+<meta name="description" content="فلكسي ستوديو ألعاب كويتي يصنع ألعاب خفيفة وممتعة للجوال: عتوي، حلاو، بيت جدنا وأكثر.">
 <meta property="og:title" content="فلكسي | Flexi">
-<meta property="og:description" content="ألعاب خليجية من القلب">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:description" content="ألعاب خفيفة تونّسك">
+<meta property="og:image" content="https://flexiapps.co/apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:image" content="https://flexiapps.co/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b1020; --card:#151c33; --text:#f4f6fb; --muted:#9aa4c2;
-    --blue:#1e90ff; --green:#22c55e; --yellow:#facc15; --red:#ef4444;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header{padding:22px 0}
-  header .wrap{display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px}
-  .mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    background:linear-gradient(180deg,#5ac8fa,#1e6bff);font-size:24px;font-weight:900}
-  .mark span{background:linear-gradient(90deg,var(--green),var(--yellow),var(--red),#60a5fa);
-    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #fff8)}
-  nav a{margin-inline-start:22px;color:var(--muted);font-weight:700}
-  nav a:hover{color:var(--text)}
-  .hero{padding:70px 0 60px;text-align:center}
-  .hero h1{font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.25}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--green),var(--yellow),var(--red),var(--blue));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:20px;margin:18px auto 30px;max-width:620px}
-  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:800;background:var(--blue);color:#fff}
-  .btn.ghost{background:transparent;border:2px solid #2a3558;margin-inline-start:10px}
-  section{padding:50px 0}
-  h2{font-size:32px;font-weight:900;margin-bottom:26px;text-align:center}
-  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-  .game{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;border:1px solid #222b48}
-  .game .top{display:flex;gap:16px;align-items:center}
-  .icon{width:76px;height:76px;border-radius:18px;flex:none;object-fit:cover;display:grid;place-items:center;font-size:38px}
-  .game h3{font-size:24px;font-weight:900}
-  .tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:#1f2a4a;color:var(--muted)}
-  .tag.live{background:#123a24;color:#4ade80}
-  .game p{color:var(--muted)}
-  .stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-  .store{flex:1;min-width:120px;text-align:center;padding:11px 14px;border-radius:14px;background:#0f1530;border:1px solid #2a3558;font-weight:800;font-size:15px}
-  .store:hover{border-color:var(--blue)}
-  .store.off{opacity:.45;pointer-events:none}
-  .about{background:var(--card);border-radius:28px;padding:36px;text-align:center;border:1px solid #222b48}
-  .about p{color:var(--muted);font-size:18px;max-width:700px;margin:0 auto}
-  .contact{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid #1c2440;margin-top:40px}
-  footer a{color:var(--text)}
+:root{--bg:#EEEBE6;--ink:#14213D;--muted:#5b6478;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+header img{height:40px}
+nav a{margin-inline-start:20px;font-weight:700;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{text-align:center;padding:50px 0 40px}
+.hero img{width:min(440px,78vw);display:block;margin:0 auto}
+.hero h1{font-family:'Lalezar',sans-serif;font-weight:400;font-size:clamp(36px,6vw,58px);line-height:1.3;margin-top:24px}
+.hero p{color:var(--muted);font-size:19px;margin:10px auto 26px;max-width:560px}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:800;background:var(--ink);color:#fff;margin:4px}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+section{padding:40px 0}
+h2{font-family:'Lalezar',sans-serif;font-weight:400;font-size:42px;text-align:center;margin-bottom:26px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.game{border-radius:30px;padding:26px;display:flex;flex-direction:column;gap:14px;color:#fff;box-shadow:0 18px 40px #14213d22;position:relative;overflow:hidden}
+.game.atwi{background:linear-gradient(160deg,#FFB347,#FF7A1A)}
+.game.halaw{background:linear-gradient(160deg,#FF9EC4,#E2557F)}
+.game.bj{background:linear-gradient(160deg,#F7D27A,#D9A441);color:#3b2a10}
+.game .icon{width:110px;height:110px;border-radius:26px;box-shadow:0 10px 24px #0003;background:#fff}
+.game h3{font-family:'Lalezar',sans-serif;font-weight:400;font-size:40px;line-height:1.1;margin-top:6px}
+.game p{font-size:17px;font-weight:700;opacity:.95}
+.pill{position:absolute;top:22px;left:22px;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:#fff;color:#14213D}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;direction:ltr}
+.badge{flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:7px 12px;font-family:system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.05;white-space:nowrap}
+.badge small{display:block;font-size:10px;font-weight:500}
+.badge:hover{transform:translateY(-2px)}
+.soon{margin-top:auto;text-align:center;background:#ffffff33;border:2px dashed #ffffffaa;border-radius:14px;padding:12px;font-weight:800}
+.game.bj .soon{border-color:#3b2a1088;background:#ffffff40}
+.about{background:var(--card);border-radius:30px;padding:38px 26px;text-align:center}
+.about p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 18px}
+footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="#"><img src="logo.svg" alt="Flexi" style="width:44px;height:44px;border-radius:11px"> فلكسي</a>
-    <nav><a href="#games">ألعابنا</a><a href="#about">من نحن</a><a href="#contact">تواصل</a></nav>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <img src="logo.svg" alt="فلكسي" style="width:120px;height:120px;border-radius:28px;box-shadow:0 20px 50px #1d6ff255;margin-bottom:24px">
-    <h1>ألعاب <em>خليجية</em><br>من القلب</h1>
-    <p>فلكسي ستوديو ألعاب كويتي. نسوي ألعاب خفيفة وممتعة بروح خليجية، لكل العايلة وعلى كل الأجهزة.</p>
-    <a class="btn" href="#games">شوف ألعابنا</a>
-    <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">انستقرام</a>
-  </div>
-</div>
-
-<section id="games">
-  <div class="wrap">
-    <h2>ألعابنا</h2>
-    <div class="games">
-
-      <div class="game">
-        <div class="top">
-          <img class="icon" src="https://play-lh.googleusercontent.com/vP40vQNhQh-OjRVWcnKFnTuLZ7wD3juhgdDHWM_UYg2DBqL_0FKiPHD-0SSRZY004CwKcz1Zri6Sra0bpgMIZw=s256-rw" alt="عتوي">
-          <div><h3>عتوي</h3><span class="tag live">متوفرة الحين</span></div>
-        </div>
-        <p>لغز القطو الكويتي! حط القطاوة بالمكان الصح بدون ما يلمسون بعض. آلاف المراحل وتحدي يومي.</p>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6834734894" target="_blank" rel="noopener">App Store</a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.jsmstudio.atwi" target="_blank" rel="noopener">Google Play</a>
-        </div>
-      </div>
-
-      <div class="game">
-        <div class="top">
-          <div class="icon" style="background:linear-gradient(160deg,#ffd166,#ef476f)">🍬</div>
-          <div><h3>حلاو</h3><span class="tag">قريباً</span></div>
-        </div>
-        <p>رتّب الحلاو والقدوع وافتح معالم الخليج وحدة وحدة. لعبة ترتيب خفيفة وتحدي مع اللاعبين.</p>
-        <div class="stores">
-          <span class="store off">App Store</span>
-          <span class="store off">Google Play</span>
-        </div>
-      </div>
-
-      <div class="game">
-        <div class="top">
-          <div class="icon" style="background:linear-gradient(160deg,#2ec4b6,#e9c46a)">🏠</div>
-          <div><h3>بيت جدنا</h3><span class="tag">قريباً</span></div>
-        </div>
-        <p>ادمج وارمم بيت جدنا القديم. تمر وسمك ولولو وبخور، وأسواق الخليج تنتظرك.</p>
-        <div class="stores">
-          <span class="store off">App Store</span>
-          <span class="store off">Google Play</span>
-        </div>
-      </div>
-
+<header><div class="wrap">
+  <a href="#"><img src="img/flexi.png" alt="Flexi"></a>
+  <nav><a href="#games">ألعابنا</a><a href="#about">تواصل</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <img src="img/flexi.png" alt="فلكسي">
+  <h1>ألعاب خفيفة.. تونّسك 🎮</h1>
+  <p>فلكسي ستوديو ألعاب كويتي. نسوي ألعاب بسيطة وممتعة للجوال، تناسب كل العايلة.</p>
+  <a class="btn" href="#games">شوف ألعابنا</a>
+  <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">انستقرام</a>
+</div></section>
+<section id="games"><div class="wrap">
+  <h2>ألعابنا</h2>
+  <div class="games">
+    <div class="game atwi"><span class="pill">متوفرة الحين</span>
+      <img class="icon" src="img/atwi.png" alt="عتوي">
+      <h3>عتوي</h3>
+      <p>لغز القطو! حط العتاوية بمكانهم بدون ما يلمسون بعض. آلاف المراحل وتحدي يومي.</p>
+      <div class="stores">
+<a class="badge" href="https://apps.apple.com/app/id6834734894" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
+<a class="badge" href="https://play.google.com/store/apps/details?id=com.jsmstudio.atwi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>GET IT ON</small>Google Play</span></a></div>
+    </div>
+    <div class="game halaw"><span class="pill">قريباً</span>
+      <img class="icon" src="img/halaw.png" alt="حلاو">
+      <h3>حلاو</h3>
+      <p>رتّب الحلاو وكل لون بمكانه. لعبة ترتيب خفيفة تونّسك.</p>
+      <div class="soon">قريباً على المتاجر ✨</div>
+    </div>
+    <div class="game bj"><span class="pill">قريباً</span>
+      <img class="icon" src="img/bj.png" alt="بيت جدنا">
+      <h3>بيت جدنا</h3>
+      <p>ادمج ورمّم بيت جدنا القديم، وحقق طلبات أهل البيت.</p>
+      <div class="soon">قريباً على المتاجر ✨</div>
     </div>
   </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <div class="about">
-      <h2>من نحن</h2>
-      <p>فلكسي شركة كويتية تصنع ألعاب للجوال بلمسة خليجية. هدفنا ألعاب بسيطة تتعلمها بثواني وتستانس فيها ساعات، وكل لعبة نطورها حسب آراء اللاعبين.</p>
-      <div class="contact" id="contact">
-        <a class="btn" href="mailto:info@flexiapps.co">info@flexiapps.co</a>
-        <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">@flexiapps.co</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>© 2026 شركة فلكسي لبيع البرمجيات غير المعدة بناءً على طلب (شركة الشخص الواحد) — الكويت</p>
-    <p>سجل تجاري رقم 559681 · ترخيص رقم 2026/23654</p>
-    <p>للاستفسارات والمقترحات: <a href="mailto:info@flexiapps.co">info@flexiapps.co</a></p>
-  </div>
-</footer>
-</body>
-</html>
+</div></section>
+<section id="about"><div class="wrap"><div class="about">
+  <h2>تواصل معنا</h2>
+  <p>عندك اقتراح أو سؤال؟ يسعدنا نسمع منك.</p>
+  <a class="btn" href="mailto:info@flexiapps.co">info@flexiapps.co</a>
+  <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">@flexiapps.co</a>
+</div></div></section>
+<footer><div class="wrap">
+  <p>© 2026 شركة فلكسي لبيع البرمجيات غير المعدة بناءً على طلب (شركة الشخص الواحد) – الكويت</p>
+  <p>سجل تجاري رقم 559681 · ترخيص رقم 2026/23654</p>
+</div></footer>
+</body></html>
