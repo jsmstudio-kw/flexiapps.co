@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فلكسي | Flexi</title>
-<meta name="description" content="فلكسي شركة كويتية تطوّر تطبيقاتها الخاصة وتنشرها على آيفون وأندرويد.">
+<meta name="claude:search" content="Website of Flexi, a Kuwaiti studio that makes its own mobile games and apps. Visitors browse the studio games and get store download links. Cream and navy page with colourful game cards and slow drifting arcs in the background.">
+<meta name="description" content="فلكسي شركة كويتية تطوّر تطبيقاتها وألعابها الخاصة وتنشرها على آيفون وأندرويد.">
 <meta property="og:title" content="فلكسي | Flexi">
 <meta property="og:description" content="تطبيقاتنا.. بسيطة وممتعة">
 <meta property="og:image" content="https://flexiapps.co/apple-touch-icon.png">
@@ -12,94 +13,132 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEEBE6;--ink:#14213D;--muted:#5b6478;--card:#fff}
+/* Hallmark · redesign: restyle · theme: custom (flexi brand: cream + navy, Cairo) · genre: playful · shape: index-first · hero: centred logo, headline, two actions · nav: wordmark + one link · footer: legal lines · posture: restrained · signature: the three game cards, each in its own colour, under drifting flexi arcs */
+/* critique: one idea per screen, the games are the page; motion is one slow drift behind the hero, still under reduced motion */
+:root{
+  --bg:#EEEBE6;--ink:#14213D;--muted:#5b6478;--paper:#FFFDF8;--line:#14213D1F;--shadow:#14213D24;
+  --atwi-a:#FFB347;--atwi-b:#FF7A1A;
+  --halaw-a:#FF9EC4;--halaw-b:#E2557F;
+  --bj-a:#F7D27A;--bj-b:#D9A441;--bj-ink:#3B2A10;
+  --on-card:#FFFCF6;--glass:#FFFFFF33;--glass-line:#FFFFFFAA;
+  --badge:#0B0D12;--badge-line:#A6A6A6;--badge-ink:#FBFAF7;
+  --g-yellow:#FBBC04;--g-blue:#4285F4;--g-green:#34A853;--g-red:#EA4335;
+  --face:'Cairo',system-ui,sans-serif;--face-badge:system-ui,-apple-system,sans-serif;
+  --r-card:30px;--r-icon:26px;--r-pill:999px;
+  --wrap:1060px;--gap:24px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',system-ui,sans-serif;font-weight:700;background:var(--bg);color:var(--ink);line-height:1.7}
+html,body{overflow-x:clip}
+body{font-family:var(--face);font-weight:700;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-header{padding:18px 0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* background: soft arcs that echo the bent "flexi" logo, drifting slowly */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.arc{position:absolute;border-radius:50%;border:38px solid;border-color:transparent;opacity:.28;will-change:transform}
+.arc.a1{width:520px;height:520px;top:-120px;right:-110px;border-bottom-color:var(--atwi-b);border-left-color:var(--atwi-a);animation:drift1 26s ease-in-out infinite alternate}
+.arc.a2{width:420px;height:420px;top:38%;left:-170px;border-bottom-color:var(--halaw-b);border-left-color:var(--halaw-a);animation:drift2 32s ease-in-out infinite alternate}
+.arc.a3{width:360px;height:360px;bottom:-140px;right:18%;border-top-color:var(--bj-b);border-left-color:var(--bj-a);animation:drift3 29s ease-in-out infinite alternate}
+.arc.a4{width:640px;height:640px;top:12%;left:30%;border-width:2px;border-color:var(--line);opacity:1;animation:spin 90s linear infinite}
+@keyframes drift1{to{transform:translate(-60px,50px) rotate(40deg)}}
+@keyframes drift2{to{transform:translate(70px,-40px) rotate(-35deg)}}
+@keyframes drift3{to{transform:translate(-40px,-60px) rotate(30deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+header{padding:16px 0}
 header .wrap{display:flex;align-items:center;justify-content:space-between}
-header img{height:40px}
-nav a{margin-inline-start:20px;font-weight:700;color:var(--muted)}
+header img{height:40px;display:block}
+nav a{font-weight:800;color:var(--muted);padding:8px 4px;transition:color .2s}
 nav a:hover{color:var(--ink)}
-.hero{text-align:center;padding:50px 0 40px}
-.hero img{width:min(440px,78vw);display:block;margin:0 auto}
-.hero h1{font-family:'Cairo',sans-serif;font-weight:900;font-size:clamp(30px,6vw,58px);line-height:1.3;margin-top:24px}
-.hero p{color:var(--muted);font-size:20px;font-weight:800;margin:10px auto 26px;max-width:560px}
-.btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:800;background:var(--ink);color:#fff;margin:4px}
-.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
-section{padding:40px 0}
-h2{font-family:'Cairo',sans-serif;font-weight:900;font-size:42px;text-align:center;margin-bottom:26px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.game{border-radius:30px;padding:26px;display:flex;flex-direction:column;gap:14px;color:#fff;box-shadow:0 18px 40px #14213d22;position:relative;overflow:hidden}
-.game.atwi{background:linear-gradient(160deg,#FFB347,#FF7A1A)}
-.game.halaw{background:linear-gradient(160deg,#FF9EC4,#E2557F)}
-.game.bj{background:linear-gradient(160deg,#F7D27A,#D9A441);color:#3b2a10}
-.game .icon{width:110px;height:110px;border-radius:26px;box-shadow:0 10px 24px #0003;background:#fff}
-.game h3{font-family:'Cairo',sans-serif;font-weight:900;font-size:40px;line-height:1.1;margin-top:6px}
-.game p{font-size:17px;font-weight:800;opacity:.95}
-.pill{position:absolute;top:22px;left:22px;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:#fff;color:#14213D}
-.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;direction:ltr}
-.badge{flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:7px 12px;font-family:system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.05;white-space:nowrap}
-.badge small{display:block;font-size:10px;font-weight:500}
+
+.hero{text-align:center;padding:40px 0 56px}
+.hero .logo{width:min(400px,74vw);display:block;margin:0 auto}
+.hero h1{text-wrap:balance;font-weight:900;font-size:clamp(34px,6.4vw,64px);line-height:1.25;margin-top:20px;overflow-wrap:break-word;min-width:0}
+.hero p{color:var(--muted);font-size:21px;font-weight:800;margin:8px auto 28px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 32px;border-radius:var(--r-pill);font-weight:800;background:var(--ink);color:var(--paper);border:2px solid var(--ink);transition:transform .2s,background-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+section{padding:36px 0}
+h2{text-wrap:balance;font-weight:900;font-size:clamp(32px,5vw,44px);text-align:center;margin-bottom:28px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:var(--gap)}
+.game{border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:16px;color:var(--on-card);box-shadow:0 18px 40px var(--shadow);position:relative;overflow:hidden;transition:transform .3s}
+.game:hover{transform:translateY(-4px)}
+.game.atwi{background:linear-gradient(160deg,var(--atwi-a),var(--atwi-b))}
+.game.halaw{background:linear-gradient(160deg,var(--halaw-a),var(--halaw-b))}
+.game.bj{background:linear-gradient(160deg,var(--bj-a),var(--bj-b));color:var(--bj-ink)}
+.game .icon{width:110px;height:110px;border-radius:var(--r-icon);box-shadow:0 10px 24px var(--shadow);background:var(--paper);display:block}
+.game h3{font-weight:900;font-size:40px;line-height:1.1;margin-top:8px}
+.game p{font-size:17px;font-weight:800}
+.pill{position:absolute;top:22px;left:22px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:var(--r-pill);background:var(--paper);color:var(--ink)}
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;direction:ltr}
+.badge{flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--badge);color:var(--badge-ink);border:1.5px solid var(--badge-line);border-radius:12px;padding:8px 12px;font-family:var(--face-badge);font-weight:600;font-size:16px;line-height:1.05;white-space:nowrap;transition:transform .2s}
 .badge:hover{transform:translateY(-2px)}
-.soon{margin-top:auto;text-align:center;background:#ffffff33;border:2px dashed #ffffffaa;border-radius:14px;padding:12px;font-weight:800}
-.game.bj .soon{border-color:#3b2a1088;background:#ffffff40}
-.about{background:var(--card);border-radius:30px;padding:38px 26px;text-align:center}
-.about p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 18px}
-footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
-footer a{color:var(--ink);font-weight:700}
-.what{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.w{background:#fff;border-radius:26px;padding:26px;text-align:center;box-shadow:0 10px 30px #14213d14}
-.w .e{font-size:44px}
-.w h3{font-family:'Cairo',sans-serif;font-weight:900;font-size:30px;margin:6px 0 4px}
-.w p{color:var(--muted);font-weight:600}
-h3.cat{font-family:'Cairo',sans-serif;font-weight:900;font-size:28px;margin:0 0 16px}
-.soonapps{margin-top:22px;background:#fff;border:2px dashed #14213d33;border-radius:26px;padding:22px;text-align:center;font-weight:800;color:var(--muted)}
+.badge small{display:block;font-size:10px;font-weight:500}
+.soon{margin-top:auto;text-align:center;background:var(--glass);border:2px dashed var(--glass-line);border-radius:14px;padding:12px;font-weight:800}
+.more{margin-top:24px;text-align:center;font-weight:800;color:var(--muted);font-size:18px}
+
+footer{padding:32px 0 44px;text-align:center;color:var(--muted);font-size:14px}
+footer p+p{margin-top:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .arc{animation:none}
+  .btn,.badge,.game{transition:none}
+  .btn:hover,.badge:hover,.game:hover{transform:none}
+}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><span class="arc a1"></span><span class="arc a2"></span><span class="arc a3"></span><span class="arc a4"></span></div>
 <header><div class="wrap">
-  <a href="#"><img src="img/flexi.png" alt="Flexi"></a>
+  <a href="#" aria-label="فلكسي"><img src="img/flexi.png" alt="Flexi"></a>
   <nav><a href="#games">تطبيقاتنا</a></nav>
 </div></header>
+<main>
 <section class="hero"><div class="wrap">
-  <img src="img/flexi.png" alt="فلكسي">
-  <h1>تطبيقاتنا.. بسيطة وممتعة 💡</h1>
-  <p>على آيفون وأندرويد 📱</p>
-  <a class="btn" href="#games">شوف تطبيقاتنا</a>
-  <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">انستقرام</a>
+  <img class="logo" src="img/flexi.png" alt="فلكسي">
+  <h1>تطبيقاتنا.. بسيطة وممتعة</h1>
+  <p>على آيفون وأندرويد</p>
+  <div class="actions">
+    <a class="btn" href="#games">شوف تطبيقاتنا</a>
+    <a class="btn ghost" href="https://instagram.com/flexiapps.co" target="_blank" rel="noopener">انستقرام</a>
+  </div>
 </div></section>
 <section id="games"><div class="wrap">
   <h2>تطبيقاتنا</h2>
   <div class="games">
-    <div class="game atwi"><span class="pill">متوفرة الحين</span>
+    <article class="game atwi"><span class="pill">متوفرة الحين</span>
       <img class="icon" src="img/atwi.png" alt="عتوي">
       <h3>عتوي</h3>
       <p>لغز القطو! حط العتاوية بمكانهم بدون ما يلمسون بعض. آلاف المراحل وتحدي يومي.</p>
       <div class="stores">
-<a class="badge" href="https://apps.apple.com/app/id6834734894" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
-<a class="badge" href="https://play.google.com/store/apps/details?id=com.jsmstudio.atwi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>GET IT ON</small>Google Play</span></a></div>
-    </div>
-    <div class="game halaw"><span class="pill">قريباً</span>
+<a class="badge" href="https://apps.apple.com/app/id6834734894" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
+<a class="badge" href="https://play.google.com/store/apps/details?id=com.jsmstudio.atwi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path style="fill:var(--g-yellow)" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path style="fill:var(--g-blue)" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path style="fill:var(--g-green)" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path style="fill:var(--g-red)" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+    </article>
+    <article class="game halaw"><span class="pill">قريباً</span>
       <img class="icon" src="img/halaw.png" alt="حلاو">
       <h3>حلاو</h3>
       <p>رتّب الحلاو وكل لون بمكانه.. خفيفة وتونّسك.</p>
-      <div class="soon">قريباً على المتاجر ✨</div>
-    </div>
-    <div class="game bj"><span class="pill">قريباً</span>
+      <div class="soon">قريباً على المتاجر</div>
+    </article>
+    <article class="game bj"><span class="pill">قريباً</span>
       <img class="icon" src="img/bj.png" alt="بيت جدنا">
       <h3>بيت جدنا</h3>
       <p>ادمج ورمّم بيت جدنا القديم، وحقق طلبات أهل البيت.</p>
-      <div class="soon">قريباً على المتاجر ✨</div>
-    </div>
+      <div class="soon">قريباً على المتاجر</div>
+    </article>
   </div>
-  <div class="soonapps">والمزيد جاي قريباً ✨</div>
+  <p class="more">والمزيد جاي قريباً</p>
 </div></section>
+</main>
 <footer><div class="wrap">
-  <p>© 2026 شركة فلكسي لبيع البرمجيات غير المعدة بناءً على طلب (شركة الشخص الواحد) – الكويت</p>
-  <p>سجل تجاري رقم 559681 · ترخيص رقم 2026/23654</p>
+  <p>© 2026 شركة فلكسي لبيع البرمجيات غير المعدة بناءً على طلب (شركة الشخص الواحد)، الكويت</p>
+  <p>سجل تجاري رقم 559681، ترخيص رقم 2026/23654</p>
 </div></footer>
 </body></html>
