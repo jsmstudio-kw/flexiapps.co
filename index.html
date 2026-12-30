@@ -117,9 +117,22 @@ html[dir=rtl] .guide{margin-inline-start:auto}
 .jar{display:flex;justify-content:center}
 .jar img{width:min(220px,60%);border-radius:28%;box-shadow:0 22px 46px var(--shadow);animation:bob 4s ease-in-out infinite}
 
-/* reveal */
-html.js .band{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
-html.js .band.in{opacity:1;transform:none}
+/* slider */
+.slider{position:relative}
+.viewport{overflow:hidden;padding:20px 40px 60px;margin:-20px -40px 0}
+.track .band{box-shadow:0 18px 36px var(--shadow)}
+.track{display:flex;direction:ltr;transition:transform .8s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;will-change:transform}
+.track .band{flex:0 0 calc(100% - 12px);margin:0 6px;direction:ltr}
+html[dir=rtl] .track .band{direction:rtl}
+.band .stage,.band > div{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.band:not(.on) .stage{transform:scale(.85) rotate(-4deg);opacity:.4}
+.band:not(.on) > div:first-child{transform:translateY(24px);opacity:.4}
+.arrows{direction:ltr;display:flex;justify-content:center;align-items:center;gap:14px;margin-top:-8px}
+.arw{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:900;transition:transform .2s}
+.arw:hover{transform:scale(1.08)}
+.dots{display:flex;gap:8px;direction:ltr}
+.dot{width:12px;height:12px;border-radius:var(--r-pill);background:var(--line);transition:width .3s,background .3s}
+.dot.on{width:34px;background:var(--ink)}
 
 /* modal */
 dialog{border:0;border-radius:28px;padding:28px;max-width:min(520px,92vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px var(--shadow);margin:auto}
@@ -143,7 +156,8 @@ footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .arc,.orbit img,.peek,.jar img{animation:none}
-  html.js .band{opacity:1;transform:none;transition:none}
+  .track{transition:none}
+  .band .stage,.band > div{transition:none}
   .cell::after,.cell img,.mover,.badge,.lang,.orbit a{transition:none}
 }
 </style>
@@ -168,7 +182,8 @@ footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:14px}
   </div>
 </div></section>
 
-<section class="games"><div class="wrap" style="display:grid;gap:var(--gap)">
+<section class="games" id="games"><div class="wrap slider">
+<div class="viewport"><div class="track" id="track">
 
   <article class="band atwi" id="atwi">
     <div>
@@ -216,7 +231,12 @@ footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:14px}
     </div>
     <div class="jar"><img src="img/halaw.png" alt=""></div>
   </article>
-
+</div></div>
+<div class="arrows">
+  <button class="arw" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button class="arw" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
 </div></section>
 </main>
 
@@ -272,9 +292,18 @@ footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:14px}
   document.querySelectorAll('[data-guide]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.guide);if(d.showModal)d.showModal();else d.setAttribute('open','')}});
   document.querySelectorAll('dialog').forEach(function(d){d.querySelector('.close').onclick=function(){d.close?d.close():d.removeAttribute('open')};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 
-  var bands=document.querySelectorAll('.band');
-  if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});bands.forEach(function(b){io.observe(b)})}
-  else bands.forEach(function(b){b.classList.add('in')});
+  var track=document.getElementById('track'),bands=[].slice.call(track.querySelectorAll('.band')),dots=document.getElementById('dots'),cur=0,pause=0;
+  bands.forEach(function(b,i){var d=document.createElement('button');d.className='dot';d.type='button';d.setAttribute('aria-label',String(i+1));d.onclick=function(){go(i);hold()};dots.appendChild(d)});
+  function mark(i){cur=i;bands.forEach(function(b,j){b.classList.toggle('on',j===i)});[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)})}
+  function go(i){i=(i+bands.length)%bands.length;track.style.transform='translateX('+(-i*100)+'%)';mark(i)}
+  function hold(){pause=Date.now()+15000}
+  document.getElementById('next').onclick=function(){go(cur+1);hold()};
+  document.getElementById('prev').onclick=function(){go(cur-1);hold()};
+  var sx=null;track.addEventListener('pointerdown',function(e){sx=e.clientX;hold()});
+  window.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){go(dx<0?cur+1:cur-1);hold()}});
+  document.querySelectorAll('.orbit a').forEach(function(a,i){a.onclick=function(e){e.preventDefault();document.getElementById('games').scrollIntoView({behavior:reduce?'auto':'smooth'});go(i);hold()}});
+  mark(0);
+  if(!reduce)setInterval(function(){if(Date.now()>pause&&!document.hidden&&!document.querySelector('dialog[open]'))go(cur+1)},7000);
 
   /* atwi board solving itself */
   var R="1100000011111033111230331144333314444445164444551644445514444457",S="40352617",N=8,board=document.getElementById('board'),cells=[];
