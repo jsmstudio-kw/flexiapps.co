@@ -1,4 +1,3 @@
-# Google AdMob
 google.com, pub-2340120249954839, DIRECT, f08c47fec0942fa0
 
 # Unity Ads
@@ -166,3 +165,5 @@ xandr.com, 17779, RESELLER
 xandr.com, 7353, RESELLER
 zetaglobal.net, 525, RESELLER
 zmaticoo.com, 5135195, RESELLER
+
+ownerdomain=flexiapps.co
