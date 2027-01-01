@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="admin-180.png">
+<link rel="icon" href="admin-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أرقام بيت جدنا">
+<title>أرقام بيت جدنا</title>
+<style>
+:root{--bg:#0d1117;--card:#161b24;--card2:#1c2330;--ink:#eef1f6;--mut:#8b95a7;--line:#252d3b;--teal:#2dd4bf;--gold:#fbbf24;--green:#34d399;--pink:#f472b6;--blue:#60a5fa;--red:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font-family:-apple-system,"SF Arabic",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.55;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+header{background:rgba(13,17,23,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header img{width:32px;height:32px;border-radius:9px}
+header h1{margin:0;font-size:18px;flex:1;font-weight:800}
+header button{background:var(--card2);color:var(--ink);border:0;border-radius:12px;width:38px;height:38px;font-size:17px}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(110px + env(safe-area-inset-bottom))}
+nav{position:sticky;top:calc(63px + env(safe-area-inset-top));background:rgba(13,17,23,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;z-index:4;max-width:640px;margin:0 auto}
+nav button{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;font:inherit;font-size:12px;color:var(--mut);padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav[hidden]{display:none}
+nav button b{font-size:18px;line-height:1;filter:grayscale(1) opacity(.6)}
+nav button.on{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:bold}
+nav button.on b{filter:none}
+.hero{border-radius:24px;padding:20px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero.a{background:linear-gradient(135deg,#0f766e,#115e59 45%,#134e4a)}
+.hero.m{background:linear-gradient(135deg,#065f46,#047857 50%,#0f766e)}
+.hero .l{font-size:14px;opacity:.85}
+.hero .v{font-size:52px;font-weight:900;line-height:1.1;margin:4px 0}
+.hero .s{font-size:13px;opacity:.85}
+.hero:after{content:"";position:absolute;left:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.tile .i{font-size:20px}
+.tile .v{font-size:28px;font-weight:800;margin-top:4px}
+.tile .l{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.card h2 small{color:var(--mut);font-weight:normal;font-size:12px}
+.chart{width:100%;height:150px;display:block}
+.xl{direction:ltr;display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.bar{margin:10px 0}
+.bar .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bar .top b{font-weight:800}
+.bar .t{background:var(--card2);border-radius:99px;height:10px;overflow:hidden}
+.bar .f{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border:0}
+.row .av{width:44px;height:44px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.row .m{flex:1;min-width:0}
+.row .m b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m span{font-size:12px;color:var(--mut)}
+.row .e{text-align:left;font-size:12px;color:var(--mut);white-space:nowrap}
+.row .e b{display:block;color:var(--green);font-size:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-start:6px;vertical-align:middle}
+.seg{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto}
+.seg button{border:0;background:var(--card2);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:bold}
+#login{text-align:center;padding:80px 16px}
+#login img{width:110px;height:110px;border-radius:28px;box-shadow:0 10px 40px #2dd4bf33}
+#login h2{margin:18px 0 6px}
+#login p{color:var(--mut);margin:0 0 22px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:16px;padding:14px 26px;font:inherit;font-size:16px;font-weight:bold}
+#msg{color:var(--red);margin-top:12px}
+#install{display:none;margin:12px auto 0;background:var(--gold);color:#000}
+.hint{font-size:13px;color:var(--mut);margin-top:20px}
+.sheet{position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheet .in{background:var(--card);width:100%;max-width:640px;margin:0 auto;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom))}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span:first-child{color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.mini div{background:var(--card2);border-radius:14px;padding:10px;text-align:center}
+.mini b{display:block;font-size:20px}
+.mini span{font-size:11px;color:var(--mut)}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:18px}
+.note{font-size:12px;color:var(--mut);margin-top:6px;text-align:center}
+.ft{width:100%;border-collapse:collapse;font-size:13px}
+.ft th{color:var(--mut);font-weight:normal;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+.ft td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ft td.n{text-align:left;white-space:nowrap;font-weight:700}
+.ft tr.worst td{background:#f8717122}
+.ft .lb{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--teal),var(--blue));margin-top:4px}
+.drop{color:var(--red);font-size:12px;white-space:nowrap;text-align:left}
+.sel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sel select,.f input,.f textarea,.f select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 10px;font:inherit;font-size:14px}
+.f label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.f input,.f textarea{width:100%}
+.f textarea{min-height:70px}
+.f .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f .g2 label{margin-top:6px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sw input{width:22px;height:22px}
+.save{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));width:100%;margin-top:6px;background:var(--teal);color:#032}
+.ok{color:var(--green);text-align:center;font-size:13px;margin-top:8px}
+details.card{padding:0}
+details.card>summary{list-style:none;cursor:pointer;padding:16px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary h2{margin:0}
+details.card>summary h2:after{content:"⌄";color:var(--mut);margin-inline-start:8px}
+details.card[open]>summary h2:after{content:"⌃"}
+details.card .why{color:var(--mut);font-size:13px;margin:6px 0 0}
+details.card>.body{padding:0 16px 16px}
+details.card.used>summary h2:before{content:"●";color:var(--teal);margin-inline-end:6px;font-size:11px}
+.intro{background:linear-gradient(135deg,#0f766e,#134e4a);border-radius:22px;padding:18px;margin-bottom:12px;font-size:14px}
+.intro b{font-size:17px;display:block;margin-bottom:6px}
+.intro ul{margin:8px 0 0;padding-inline-start:18px}
+#q{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;font-size:15px;margin-bottom:12px}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools button{flex:1;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px;font:inherit;font-size:13px}
+</style>
+<style id="embcss">
+html.emb header,html.emb nav,html.emb #login,html.emb .intro{display:none!important}
+html.emb body{background:transparent;font-family:"IBM Plex Sans Arabic",-apple-system,Tahoma,sans-serif}
+html.emb{--bg:#0B0D12;--card:#141720;--card2:#1C2029;--ink:#ECEEF3;--mut:#8A90A0;--line:#252A35;--teal:#FF8A1F;--gold:#FFB357}
+html.emb main{padding:0 0 30px;max-width:none}
+html.emb .card{border-radius:16px}
+html.emb .save{background:#FF8A1F;color:#1A0F04}
+html.emb .bar .f,html.emb .ft .lb{background:linear-gradient(90deg,#A78BFA,#60A5FA)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  window.EMB = new URLSearchParams(location.search).get('embed');
+  if (EMB) document.documentElement.classList.add('emb');
+</script>
+</head>
+<body>
+<header>
+  <img src="admin-192.png" alt="">
+  <h1>بيت جدنا</h1>
+  <button id="refresh" hidden title="تحديث">↻</button>
+  <button id="out" hidden title="خروج">⎋</button>
+</header>
+<nav id="nav" hidden>
+  <button data-t="home" class="on"><b>📊</b>الملخص</button>
+  <button data-t="money"><b>💰</b>الفلوس</button>
+  <button data-t="players"><b>👥</b>اللاعبين</button>
+  <button data-t="game"><b>🎮</b>اللعب</button>
+  <button data-t="steps"><b>🚦</b>الخطوات</button>
+  <button data-t="cfg"><b>⚙️</b>التحكم</button>
+</nav>
+<main>
+  <div id="login">
+    <img src="admin-192.png" alt="">
+    <h2>أرقام بيت جدنا</h2>
+    <p>خاصة بصاحب اللعبة</p>
+    <button class="btn" id="in">ادخل بحساب قوقل</button>
+    <div id="msg"></div>
+    <button class="btn" id="install">📲 نزّلها كتطبيق على التلفون</button>
+    <p class="hint" id="ioshint" hidden>عشان تصير مثل التطبيق بالآيفون: من Safari اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
+  </div>
+  <div id="app" hidden>
+    <div id="t-home"></div>
+    <div id="t-money" hidden></div>
+    <div id="t-players" hidden></div>
+    <div id="t-game" hidden></div>
+    <div id="t-steps" hidden></div>
+    <div id="t-cfg" hidden></div>
+    <p class="note" id="foot"></p>
+  </div>
+</main>
+
+<div id="sheet" class="sheet" hidden><div class="in" id="sheetIn"></div></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyBVstGsHerVFr6wfmxmep7Aa7XS0QVM7wo',
+  authDomain: 'beit-jaddana.firebaseapp.com',
+  projectId: 'beit-jaddana',
+  appId: '1:854707679050:web:4d2c152907cb122b5d9bb3',
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const AREAS = ['الحوش','الديوانية','المطبخ','دكان بو فهد','البحر','سوق المباركية','سوق واقف 🇶🇦','سوق الذهب 🇦🇪','سوق مطرح 🇴🇲','باب البحرين 🇧🇭','سوق الزل 🇸🇦'];
+const TUT = {1:'يضغط الصندوق',2:'يدمج',3:'يسلّم الطلب',4:'يروح البيت',5:'ينطر الفلوس',6:'يضغط النخلة',7:'النخلة',8:'يدمج النوى',9:'يسلّم التمر',10:'يضغط غرض'};
+// product names and list prices in dollars (same as the game's packs)
+const PACKS = {starter_pack:['🎁 عرض البداية',0.99],gems_80:['💎 كيس جواهر',0.99],energy_200:['⚡ جرّة طاقة',1.99],gems_500:['💎 صندوق جواهر',4.99],souq_pack:['🏺 باقة السوق',4.99],gems_1200:['💎 خزنة جواهر',9.99],month_card:['📅 بطاقة الشهر',6.99]};
+const STORE_CUT = 0.15;
+const fmt = (n, d = 0) => Number(n || 0).toLocaleString('ar-EG', { maximumFractionDigits: d, minimumFractionDigits: d });
+const usd = n => '$' + Number(n || 0).toFixed(2);
+
+// ---------- sign-in ----------
+$('in').onclick = async () => {
+  $('msg').textContent = '';
+  const p = new GoogleAuthProvider();
+  p.setCustomParameters({ login_hint: 'jsmapps.kw@gmail.com', prompt: 'select_account' });
+  try { await signInWithPopup(auth, p); }
+  catch (e) {
+    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, p);
+    $('msg').textContent = 'ما قدرت أدخل: ' + (e.code || e.message);
+  }
+};
+$('out').onclick = () => signOut(auth);
+$('refresh').onclick = () => load();
+getRedirectResult(auth).catch(e => { $('msg').textContent = 'ما قدرت أدخل: ' + (e.code || e.message); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js', { scope: 'admin.html' }).catch(() => {});
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('install').style.display = 'block'; });
+$('install').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('install').style.display = 'none'; };
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (/iPhone|iPad/.test(navigator.userAgent) && !standalone) $('ioshint').hidden = false;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && auth.currentUser) load(); });
+
+onAuthStateChanged(auth, u => {
+  const ok = !!u;
+  $('login').hidden = ok; $('app').hidden = !ok; $('nav').hidden = !ok;
+  $('out').hidden = !ok; $('refresh').hidden = !ok;
+  if (u) load();
+  if (u && window.EMB) {
+    const want = window.EMB.split(',');
+    ['home', 'money', 'players', 'game', 'steps', 'cfg'].forEach(t => $('t-' + t).hidden = !want.includes(t));
+  }
+});
+// embedded in the new admin page: keep the frame as tall as the content
+if (window.EMB) { const post = () => parent.postMessage({ bjH: document.documentElement.scrollHeight, t: window.EMB }, '*'); new ResizeObserver(post).observe(document.body); setInterval(post, 1500); }
+
+// ---------- tabs ----------
+$('nav').querySelectorAll('button').forEach(b => b.onclick = () => {
+  $('nav').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  ['home', 'money', 'players', 'game', 'steps', 'cfg'].forEach(t => $('t-' + t).hidden = t !== b.dataset.t);
+  scrollTo(0, 0);
+});
+$('sheet').onclick = e => { if (e.target === $('sheet') || e.target.dataset.close) $('sheet').hidden = true; };
+
+// ---------- helpers ----------
+const bars = (rows, color) => {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return rows.length ? rows.map(([n, c, label]) =>
+    `<div class="bar"><div class="top"><span>${n}</span><b>${label ?? fmt(c)}</b></div><div class="t"><div class="f" style="width:${Math.max(2, c / max * 100)}%;${color ? 'background:' + color : ''}"></div></div></div>`).join('') : '<div class="empty">ماكو بيانات للحين</div>';
+};
+// smooth area chart of the last N days (values left = oldest)
+function chart(vals, color) {
+  const W = 320, H = 150, pad = 10, max = Math.max(1, ...vals), n = vals.length;
+  const pts = vals.map((v, i) => [pad + i * (W - 2 * pad) / (n - 1), H - pad - v / max * (H - 2 * pad - 14)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const id = 'g' + Math.random().toString(36).slice(2, 7);
+  const last = pts[n - 1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="direction:ltr">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".45"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line} L${last[0]} ${H} L${pts[0][0]} ${H} Z" fill="url(#${id})"/>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>`;
+}
+const tile = (icon, v, l) => `<div class="tile"><div class="i">${icon}</div><div class="v">${v}</div><div class="l">${l}</div></div>`;
+const card = (title, small, body) => `<div class="card"><h2>${title}${small ? `<small>${small}</small>` : ''}</h2>${body}</div>`;
+function ago(ts) {
+  if (!ts) return '—';
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 2) return 'الحين';
+  if (m < 60) return `قبل ${fmt(m)} د`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `قبل ${fmt(h)} س`;
+  return `قبل ${fmt(Math.round(h / 24))} يوم`;
+}
+const mins = ms => { const m = Math.round(ms / 60000); return m < 60 ? `${fmt(m)} دقيقة` : `${fmt(m / 60, 1)} ساعة`; };
+const weekNow = () => Math.floor((Date.now() + 3 * 3600000 - 3 * DAY) / (7 * DAY)); // same as the game: Kuwait time, weeks start Sunday
+const dayStart = i => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); return d.getTime(); };
+const pname = p => p.name || 'لاعب ' + p.id.slice(0, 4);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const last14 = f => { const out = []; for (let i = 13; i >= 0; i--) { const a = dayStart(i); out.push(f(a, a + DAY)); } return out; };
+const axis = () => `<div class="xl"><span>قبل أسبوعين</span><span>قبل أسبوع</span><span>اليوم</span></div>`;
+
+let P = [], TESTS = [], ALL = [], hidden = [];
+const TEST_NAME = { robot: '🤖 روبوت قوقل', emu: '💻 محاكي أندرويد', sim: '💻 محاكي آيفون', mine: '🧪 جهاز تجربة' };
+
+async function load() {
+  if (!P.length) $('t-home').innerHTML = '<div class="empty">قاعد أجيب الأرقام…</div>';
+  let snap;
+  try { snap = await getDocs(collection(db, 'saves')); }
+  catch (e) { $('t-home').innerHTML = card('⚠️ ما قدرت أقرا البيانات', '', '<div class="empty">' + (e.code || e.message) + '</div>'); return; }
+  const now = Date.now();
+  try { hidden = ((await getDoc(doc(db, 'admin', 'hidden'))).data() || {}).ids || []; } catch (_) { hidden = []; }
+  P = [];
+  snap.forEach(d => {
+    const x = d.data(); let s = {};
+    try { s = JSON.parse(x.d || '{}'); } catch (_) {}
+    const buys = Array.isArray(s.buys) ? s.buys.map(b => ({ ...b, usd: (PACKS[b.id] || ['', 0])[1] })) : [];
+    // saves from before purchases were recorded: count what the save itself shows
+    if (!Array.isArray(s.buys)) {
+      if (s.starter) buys.push({ id: 'starter_pack', usd: 0.99 });
+      if ((s.mu || 0) > 0) buys.push({ id: 'month_card', usd: 6.99, t: s.mu - 30 * DAY });
+    }
+    P.push({
+      id: d.id, ts: x.ts || 0, name: esc(x.nm || ''), os: x.os || '', ver: esc(x.ver || 'قبل 1.0.9'),
+      lv: x.lv ?? s.lv ?? 1, area: s.area ?? 0, done: s.done ?? 0, tut: s.tut ?? 0,
+      co: s.co ?? 0, ge: s.ge ?? 0, en: s.en ?? 0, streak: s.streak ?? 0,
+      pass: (s.mu || 0) > now, passUntil: s.mu || 0,
+      first: s.fst || 0, ses: s.ses || 0, play: s.pms || 0, ads: s.adsAll ?? 0,
+      race: s.rgw === weekNow() ? (s.rp || 0) : 0, raceGroup: s.rgw === weekNow() ? (s.rg || 0) : 0,
+      buys, spent: buys.reduce((a, b) => a + b.usd, 0),
+      test: x.tst || (hidden.includes(d.id) ? 'mine' : ''),
+    });
+  });
+  // test devices (Google's robots, emulators, our own phones) stay out of every number
+  ALL = P; TESTS = ALL.filter(p => p.test); P = ALL.filter(p => !p.test);
+  drawHome(); drawMoney(); drawPlayers(); await drawGame(); await loadSteps(); if (!cfgLoaded) await loadCfg();
+  $('foot').textContent = `آخر تحديث: ${new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' })}`;
+}
+
+// ---------- 📊 summary ----------
+function drawHome() {
+  const now = Date.now(), n = P.length;
+  const today = P.filter(p => p.ts >= dayStart(0)).length;
+  const week = P.filter(p => now - p.ts < 7 * DAY).length;
+  const gross = P.reduce((a, p) => a + p.spent, 0);
+  const doneTut = P.filter(p => p.tut === 0).length;
+  const days = last14((a, b) => P.filter(p => p.ts >= a && p.ts < b).length);
+  $('t-home').innerHTML =
+    `<div class="hero a"><div class="l">لعبوا اليوم</div><div class="v">${fmt(today)}</div><div class="s">من ${fmt(n)} لاعب · ${fmt(week)} لعبوا هالأسبوع</div></div>
+    <div class="tiles">
+      ${tile('💰', usd(gross * (1 - STORE_CUT)), 'أرباحك')}
+      ${tile('🛒', fmt(P.filter(p => p.buys.length).length), 'اشتروا شي')}
+      ${tile('🎓', n ? fmt(doneTut / n * 100) + '٪' : '—', 'خلصوا الشرح')}
+      ${tile('📺', fmt(P.reduce((a, p) => a + p.ads, 0)), 'إعلانات انشافت')}
+    </div>` +
+    card('اللاعبين بكل يوم', 'آخر ١٤ يوم', chart(days, '#2dd4bf') + axis());
+}
+
+// ---------- 💰 money ----------
+function drawMoney() {
+  const all = P.flatMap(p => p.buys.map(b => ({ ...b, who: p })));
+  const gross = all.reduce((a, b) => a + b.usd, 0);
+  const month = all.filter(b => b.t >= dayStart(29)).reduce((a, b) => a + b.usd, 0);
+  const days = last14((a, b) => all.filter(x => x.t >= a && x.t < b).reduce((s, x) => s + x.usd, 0));
+  const byPack = Object.entries(PACKS).map(([id, [name]]) => {
+    const l = all.filter(b => b.id === id), v = l.reduce((a, b) => a + b.usd, 0);
+    return [name, v, `${usd(v)} · ${fmt(l.length)} مرة`];
+  }).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
+  const recent = all.filter(b => b.t).sort((a, b) => b.t - a.t).slice(0, 15);
+  $('t-money').innerHTML =
+    `<div class="hero m"><div class="l">أرباحك من البداية</div><div class="v">${usd(gross * (1 - STORE_CUT))}</div><div class="s">آخر ٣٠ يوم: ${usd(month * (1 - STORE_CUT))} · بعد عمولة المتجر ١٥٪</div></div>
+    <div class="tiles">
+      ${tile('🧾', fmt(all.length), 'عدد المشتريات')}
+      ${tile('📅', fmt(P.filter(p => p.pass).length), 'بطاقة الشهر شغالة')}
+    </div>` +
+    card('المبيعات بكل يوم', 'بالدولار', chart(days, '#34d399') + axis()) +
+    card('شنو يشترون', '', bars(byPack, 'linear-gradient(90deg,#34d399,#2dd4bf)')) +
+    card('آخر المشتريات', '', recent.length ? recent.map(b => `<div class="row" data-id="${b.who.id}"><div class="av">${(PACKS[b.id] || ['🛒'])[0].split(' ')[0]}</div><div class="m"><b>${(PACKS[b.id] || [b.id])[0].split(' ').slice(1).join(' ')}</b><span>${pname(b.who)}</span></div><div class="e"><b>${b.p ? fmt(b.p, 2) + ' ' + esc(b.c || '') : usd(b.usd)}</b>${ago(b.t)}</div></div>`).join('') : '<div class="empty">ماكو مشتريات للحين</div>') +
+    `<p class="note">الفلوس الرسمية تطلع بـ Google Play و App Store، وأرباح الإعلانات بـ AdMob.</p>`;
+  $('t-money').querySelectorAll('.row').forEach(r => r.onclick = () => showPlayer(P.find(p => p.id === r.dataset.id)));
+}
+
+// ---------- 👥 players ----------
+let pSort = 'ts', showTests = false;
+function drawPlayers() {
+  const sorts = { ts: ['آخر لعب', p => p.ts], lv: ['المستوى', p => p.lv], spent: ['الدفع', p => p.spent], play: ['وقت اللعب', p => p.play] };
+  const src = showTests ? TESTS : P;
+  const list = [...src].sort((a, b) => sorts[pSort][1](b) - sorts[pSort][1](a));
+  const now = Date.now();
+  $('t-players').innerHTML =
+    `<div class="seg">${Object.entries(sorts).map(([k, [t]]) => `<button data-s="${k}" class="${k === pSort ? 'on' : ''}">${t}</button>`).join('')}</div>` +
+    card(showTests ? `${fmt(TESTS.length)} جهاز تجربة` : `${fmt(P.length)} لاعب حقيقي`, showTests ? 'ما ينحسبون بالأرقام' : 'اضغط على اللاعب', (list.length ? '' : `<div class="empty">${showTests ? 'ماكو أجهزة تجربة' : 'ماكو لاعبين حقيقيين للحين. أول ما تنزل اللعبة للناس بيطلعون هني 👋'}</div>`) + list.map(p => `<div class="row" data-id="${p.id}"><div class="av">${p.os === 'ios' ? '🍎' : p.os === 'android' ? '📱' : '👤'}</div>
+      <div class="m"><b>${pname(p)}${now - p.ts < 15 * 60000 ? '<span class="dot"></span>' : ''}</b><span>${p.test ? TEST_NAME[p.test] + ' · ' : ''}مستوى ${fmt(p.lv)} · ${AREAS[p.area] || ''}</span></div>
+      <div class="e">${p.spent ? `<b>${usd(p.spent)}</b>` : ''}${ago(p.ts)}</div></div>`).join(''));
+  $('t-players').innerHTML += `<button class="btn" id="tests" style="width:100%;background:var(--card2);color:var(--ink);font-size:14px">${showTests ? '← رجوع للاعبين الحقيقيين' : `🧪 أجهزة التجربة والروبوتات (${fmt(TESTS.length)})`}</button>`;
+  $('tests').onclick = () => { showTests = !showTests; drawPlayers(); scrollTo(0, 0); };
+  $('t-players').querySelectorAll('.seg button').forEach(b => b.onclick = () => { pSort = b.dataset.s; drawPlayers(); });
+  $('t-players').querySelectorAll('.row').forEach(r => r.onclick = () => showPlayer(ALL.find(p => p.id === r.dataset.id)));
+}
+function showPlayer(p) {
+  if (!p) return;
+  const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  $('sheetIn').innerHTML = `<div class="grab"></div><h2 style="margin:0 0 2px">${pname(p)}</h2><div style="color:var(--mut);font-size:13px">آخر لعب ${ago(p.ts)} · ${p.os === 'ios' ? 'آيفون' : p.os === 'android' ? 'أندرويد' : 'جهاز غير معروف'}</div>
+    <div class="mini"><div><b>${fmt(p.lv)}</b><span>المستوى</span></div><div><b>${usd(p.spent)}</b><span>دفع</span></div><div><b>${p.play ? mins(p.play) : '—'}</b><span>وقت اللعب</span></div></div>` +
+    kv('المكان', AREAS[p.area] || p.area) +
+    kv('الشرح', p.tut ? 'واقف عند: ' + (TUT[p.tut] || p.tut) : 'خلصه ✅') +
+    kv('🪙 فلوس · 💎 جواهر · ⚡ طاقة', `${fmt(p.co)} · ${fmt(p.ge)} · ${fmt(p.en)}`) +
+    kv('مرات فتح اللعبة', p.ses ? fmt(p.ses) : '—') +
+    kv('أول مرة لعب', p.first ? new Date(p.first).toLocaleDateString('ar-EG') : '—') +
+    kv('الإعلانات اللي شافها', fmt(p.ads)) +
+    kv('أيام العيدية المتتالية', fmt(p.streak)) +
+    kv('السباق هالأسبوع', p.raceGroup ? `${fmt(p.race)} نقطة` : 'مو مشترك') +
+    kv('بطاقة الشهر', p.pass ? 'شغالة لين ' + new Date(p.passUntil).toLocaleDateString('ar-EG') : 'لا') +
+    kv('نسخة اللعبة', p.ver) +
+    (p.buys.length ? `<h3 style="font-size:15px;margin:16px 0 4px">مشترياته</h3>` + p.buys.map(b => kv((PACKS[b.id] || [b.id])[0], (b.t ? ago(b.t) + ' · ' : '') + (b.p ? fmt(b.p, 2) + ' ' + esc(b.c || '') : usd(b.usd)))).join('') : '') +
+    (p.test && p.test !== 'mine' ? `<p class="note">${TEST_NAME[p.test]}: اللعبة عرفته لحالها وما تحسبه بالأرقام.</p>` :
+      `<button class="btn" id="mark" style="width:100%;margin-top:16px;background:var(--card2);color:var(--ink)">${p.test ? '↩︎ رجّعه لاعب حقيقي' : '🧪 هذا جهاز تجربة، لا تحسبه'}</button>`) +
+    (p.test ? '' : `<div class="f" style="margin-top:14px"><h3 style="font-size:15px;margin:0">🎁 أرسل له هدية</h3><div class="g2" style="grid-template-columns:1fr 1fr 1fr"><div><label>🪙</label><input type="number" id="pg_c"></div><div><label>💎</label><input type="number" id="pg_g"></div><div><label>⚡</label><input type="number" id="pg_e"></div></div><label>رسالة معها (اختياري)</label><input id="pg_m" placeholder="شكراً إنك معنا 💛"><button class="btn" id="pgSend" style="width:100%;margin-top:10px;background:var(--gold);color:#000">أرسل الهدية</button><div class="ok" id="pgOk"></div></div>`) +
+    `<button class="btn" data-close="1" style="width:100%;margin-top:10px">تم</button>`;
+  const pg = $('pgSend');
+  if (pg) pg.onclick = async () => {
+    const c = +$('pg_c').value || 0, g = +$('pg_g').value || 0, e = +$('pg_e').value || 0;
+    if (!c && !g && !e) { $('pgOk').textContent = 'حط فلوس أو جواهر أو طاقة'; return; }
+    pg.disabled = true;
+    try {
+      await setDoc(doc(db, 'pg', p.id), { list: arrayUnion({ id: Date.now().toString(36), coins: c, gems: g, energy: e, msg: $('pg_m').value.trim(), t: Date.now() }) }, { merge: true });
+      $('pgOk').textContent = '✅ انرسلت. توصله أول ما يفتح اللعبة.';
+    } catch (er) { pg.disabled = false; $('pgOk').textContent = 'ما قدرت أرسل: ' + (er.code || er.message); }
+  };
+  const mk = $('mark');
+  if (mk) mk.onclick = async () => {
+    mk.disabled = true;
+    const ids = p.test ? hidden.filter(i => i !== p.id) : [...new Set([...hidden, p.id])];
+    try { await setDoc(doc(db, 'admin', 'hidden'), { ids }); $('sheet').hidden = true; load(); }
+    catch (e) { mk.textContent = 'ما قدرت أحفظ: ' + (e.code || e.message); }
+  };
+  $('sheet').hidden = false;
+}
+
+// ---------- 🎮 gameplay ----------
+async function drawGame() {
+  const n = P.length;
+  const areas = AREAS.map((a, i) => [a, P.filter(p => p.area >= i).length]).filter(r => r[1] > 0);
+  const stuck = Object.entries(TUT).map(([k, v]) => [v, P.filter(p => p.tut === +k).length]).filter(r => r[1] > 0);
+  const withTime = P.filter(p => p.ses);
+  let race = '';
+  try {
+    const w = weekNow();
+    const m = (await getDoc(doc(db, 'race', String(w)))).data();
+    const rows = [];
+    for (let g = 1; g <= (m ? m.cur : 0); g++) {
+      (await getDocs(collection(db, 'race', String(w), 'g', String(g), 'm'))).forEach(r => rows.push([esc(r.data().name || 'لاعب'), r.data().p || 0]));
+    }
+    rows.sort((a, b) => b[1] - a[1]);
+    race = card('🏆 السباق هالأسبوع', `${fmt(rows.length)} لاعب`, bars(rows.slice(0, 5), 'linear-gradient(90deg,#fbbf24,#f472b6)'));
+  } catch (e) { }
+  $('t-game').innerHTML =
+    `<div class="tiles">
+      ${tile('⭐', fmt(n ? P.reduce((a, p) => a + p.lv, 0) / n : 0), 'متوسط المستوى')}
+      ${tile('⏱️', withTime.length ? mins(withTime.reduce((a, p) => a + p.play, 0) / withTime.length) : '—', 'متوسط وقت اللعب')}
+    </div>` +
+    card('🏠 وين وصلوا', 'كم لاعب وصل لكل مكان', bars(areas)) +
+    (stuck.length ? card('🚧 واقفين بالشرح', 'إذا خطوة فيها ناس وايد، فيها مشكلة', bars(stuck, 'linear-gradient(90deg,#f87171,#f472b6)')) : '') +
+    race;
+}
+
+// ---------- 🚦 where players stop ----------
+// Every phone writes its own line in /ev (from the very first open): the steps it reached and when.
+const STEPS = [
+  ['فتح اللعبة', s => s.open],
+  ['ضغط «يلا نبدأ»', s => s.start],
+  ['طلّع من الصندوق', s => s.t2],
+  ['دمج أول مرة', s => s.t3],
+  ['سلّم أول طلب', s => s.t4 || s.t5],
+  ['رمّم أول شي', s => s.t6 || s.task1],
+  ['ضغط النخلة', s => s.t7],
+  ['دمج النوى', s => s.t9],
+  ['خلّص الشرح', s => s.tut],
+  ['خلّص جولة الأزرار', s => s.tour],
+  ['مستوى ٢', s => s.lv2], ['مستوى ٣', s => s.lv3], ['مستوى ٥', s => s.lv5], ['مستوى ٨', s => s.lv8],
+  ['مستوى ١٠', s => s.lv10], ['مستوى ١٥', s => s.lv15], ['مستوى ٢٠', s => s.lv20], ['مستوى ٣٠', s => s.lv30],
+];
+const EXTRA = [['skip', '⏭️ تخطّى الشرح'], ['noen', '⚡ خلصت طاقته'], ['ad', '📺 شاف دعاية'], ['buy', '🛒 اشترى'], ['sign', '🎮 سجّل دخول'], ['d1', '📅 رجع اليوم الثاني'], ['d3', '📅 رجع يوم ٣–٤'], ['d7', '📅 رجع اليوم السابع']];
+let EV = [], evF = { b: 'all', since: 'all', ab: 'all', old: false };
+
+async function loadSteps() {
+  try {
+    const snap = await getDocs(collection(db, 'ev'));
+    EV = [];
+    snap.forEach(d => {
+      const x = d.data();
+      EV.push({ id: d.id, src: esc(x.src || ''), s: x.s || {}, b0: x.b0 || 0, b: x.b || 0, ver: esc(x.ver || ''), t0: x.t0 || 0, lt: x.lt || 0, os: x.os || '', dev: x.dev || '', uid: x.uid || '', ab: esc(x.ab || ''), fst: x.fst || 0 });
+    });
+  } catch (e) { $('t-steps').innerHTML = card('⚠️ ما قدرت أقرا الخطوات', '', '<div class="empty">' + (e.code || e.message) + '</div>'); return; }
+  drawSteps();
+}
+
+function drawSteps() {
+  const now = Date.now();
+  // test phones out: Google's robots, emulators, simulators, and phones marked as test on the players page
+  let L = EV.filter(e => !e.dev && !(e.uid && hidden.includes(e.uid)) && !(e.uid && TESTS.some(t => t.id === e.uid)));
+  const tests = EV.length - L.length;
+  // players from before tracking started (the game save is older than the first signal)
+  const isOld = e => e.fst && e.t0 && e.fst < e.t0 - 3600000;
+  const olds = L.filter(isOld).length;
+  if (!evF.old) L = L.filter(e => !isOld(e));
+  if (evF.b !== 'all') L = L.filter(e => String(e.b0) === evF.b);
+  if (evF.since !== 'all') L = L.filter(e => e.t0 >= dayStart(+evF.since));
+  if (evF.ab !== 'all') L = L.filter(e => e.ab === evF.ab);
+  const builds = [...new Set(EV.map(e => e.b0).filter(b => b >= 94))].sort((a, b) => b - a);
+  const groups = [...new Set(EV.map(e => e.ab).filter(Boolean))].sort();
+  const opt = (v, t, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${t}</option>`;
+  const counts = STEPS.map(([n, f]) => [n, L.filter(e => f(e.s)).length]);
+  const top = counts[0][1] || 1;
+  // where most of them leave: the biggest drop from one step to the next (among steps with at least 3 players)
+  let worst = -1, worstPct = 0;
+  counts.forEach((c, i) => {
+    if (i === 0 || counts[i - 1][1] < 3) return;
+    const d = 1 - c[1] / counts[i - 1][1];
+    if (d > worstPct) { worstPct = d; worst = i; }
+  });
+  const real = L.filter(e => e.s.t4 || e.s.t5).length;
+  const rows = counts.map(([n, c], i) => {
+    const prev = i ? counts[i - 1][1] : 0;
+    const drop = i && prev ? Math.round((1 - c / prev) * 100) : null;
+    return `<tr class="${i === worst ? 'worst' : ''}"><td>${n}<div class="lb" style="width:${Math.max(2, c / top * 100)}%"></div></td><td class="n">${fmt(c)}</td><td class="n">${fmt(c / top * 100)}٪</td><td class="drop">${drop ? '−' + fmt(drop) + '٪' : ''}</td></tr>`;
+  }).join('');
+  const areas = AREAS.slice(1).map((a, i) => [a, L.filter(e => e.s['a' + (i + 1)]).length]).filter(r => r[1] > 0);
+  const extra = EXTRA.map(([k, t]) => [t, L.filter(e => e.s[k]).length, `${fmt(L.filter(e => e.s[k]).length)} · ${L.length ? fmt(L.filter(e => e.s[k]).length / L.length * 100) : 0}٪`]);
+  const today = L.filter(e => e.t0 >= dayStart(0)).length;
+  $('t-steps').innerHTML =
+    `<div class="hero a"><div class="l">لاعبين حقيقيين (سلّموا طلب وحد على الأقل)</div><div class="v">${fmt(real)}</div><div class="s">من ${fmt(L.length)} جهاز فتح اللعبة · ${fmt(today)} أول مرة اليوم</div></div>
+    <div class="sel">
+      <select id="fB">${opt('all', 'كل النسخ', evF.b)}${builds.map(b => opt(b, 'نزّلوا نسخة رقم ' + b, evF.b)).join('')}</select>
+      <select id="fS">${opt('all', 'من البداية', evF.since)}${opt(0, 'اليوم بس', evF.since)}${opt(6, 'آخر ٧ أيام', evF.since)}${opt(29, 'آخر ٣٠ يوم', evF.since)}</select>
+      ${groups.length ? `<select id="fA">${opt('all', 'كل اللاعبين', evF.ab)}${groups.map(g => opt(g, 'التجربة ' + g, evF.ab)).join('')}</select>` : ''}
+    </div>` +
+    card('🚦 وين يوقفون', 'الأحمر = أكثر مكان يطلعون منه', L.length ? `<table class="ft"><tr><th>الخطوة</th><th>أجهزة</th><th>من الكل</th><th>طلعوا</th></tr>${rows}</table>` : '<div class="empty">ماكو أجهزة للحين. الأرقام تبدأ من نسخة 1.0.10.</div>') +
+    (worst > 0 ? `<p class="note">أكبر طلوع: قبل «${counts[worst][0]}» (${fmt(worstPct * 100)}٪ ما كملوا). هذا أول شي نصلحه، وبعد التحديث نقارن نفس الخطوة بالنسخة الجديدة.</p>` : '') +
+    (areas.length ? card('🏠 خلّصوا مكان', '', bars(areas)) : '') +
+    card('📥 من وين نزّلوها', 'أندرويد بس، الآيفون ما يبين', bars(Object.entries(L.reduce((m, e) => { const k = e.os === 'ios' ? '🍎 آيفون (ما يبين)' : (e.src || 'ما وصل للحين'); m[k] = (m[k] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]))) +
+    card('أشياء ثانية', 'من الأجهزة اللي فوق', bars(extra, 'linear-gradient(90deg,#fbbf24,#f472b6)')) +
+    `<button class="btn" id="fOld" style="width:100%;background:var(--card2);color:var(--ink);font-size:14px">${evF.old ? '✓ ' : ''}اللاعبين من قبل التتبع (${fmt(olds)})</button>
+    <p class="note">${fmt(tests)} جهاز تجربة وروبوت مو محسوبين. «من قبل التتبع» = كانوا يلعبون قبل 1.0.10، فخطواتهم كلها تنحسب بنفس اليوم.</p>`;
+  $('fB').onchange = e => { evF.b = e.target.value; drawSteps(); };
+  $('fS').onchange = e => { evF.since = e.target.value; drawSteps(); };
+  if ($('fA')) $('fA').onchange = e => { evF.ab = e.target.value; drawSteps(); };
+  $('fOld').onclick = () => { evF.old = !evF.old; drawSteps(); };
+}
+
+// ---------- ⚙️ game settings from here (no update, no store review) ----------
+// The game reads /cfg/main (field j = JSON). Empty = the game's own default.
+const NUMS = [
+  ['energyMax', 'الطاقة المليانة', 50], ['regenSec', 'ثواني لكل ⚡ ترجع', 120], ['levelUpEnergy', '⚡ مع كل مستوى', 10],
+  ['freeEnergyCap', 'حد الطاقة المجانية', 100], ['adEnergy', '⚡ من الإعلان', 20], ['coinPct', 'فلوس الطلبات ٪', 100],
+  ['giftPct', 'طلبات 🎁 ٪', 10], ['giftMin', 'دقايق طلب 🎁', 15], ['specialGems', '💎 الطلب الخاص', 5],
+  ['specialEvery', 'طلب خاص كل كم طلب', 10], ['missionGems', '💎 المهمة', 2], ['missionEnergy', '⚡ المهمة', 5],
+  ['missionBonus', '💎 الثلاث مهام', 10], ['palmFillPrice', '💎 تعبية النخلة', 3], ['genSkipPrice', '💎 تشغيل الجهاز', 3],
+  ['storageSlotPrice', '💎 خانة المخزن', 10],
+];
+const NUMG = [
+  ['🏆 جوايز', 'فاضي = مثل اللعبة', [['race1', '💎 السباق: الأول', 100], ['race2', '💎 الثاني', 60], ['race3', '💎 الثالث', 40], ['race10', '💎 من ٤ لين ١٠', 15], ['raceRest', '💎 الباقين', 5], ['levelGems', '💎 مع كل مستوى', 3]]],
+  ['🛒 أسعار الأجهزة والطاقة', 'فاضي = مثل اللعبة', [['tapEnergy', '⚡ لكل ضغطة جهاز', 1], ['genCoinBase', '🪙 الجهاز: البداية', 150], ['genCoinStep', '🪙 زيادة كل مستوى', 50], ['genGemBase', '💎 الجهاز: البداية', 25], ['genGemMax', '💎 الجهاز: أعلى سعر', 99], ['palmGemBase', '💎 النخلة: البداية', 40], ['palmGemMax', '💎 النخلة: أعلى سعر', 120]]],
+  ['✨ الزينة بالنهاية', 'فاضي = مثل اللعبة', [['decorBase', '🪙 سعر أول زينة', 800], ['decorStep', '🪙 زيادة كل مكان', 150], ['decorGems', '💎 مع كل زينة', 2], ['decorBonus', '💎 هدية كل خامس زينة', 10]]],
+];
+const AREA_N = ['الحوش', 'الديوانية', 'المطبخ', 'دكان بو فهد', 'البحر', 'سوق المباركية', 'سوق واقف', 'سوق الذهب', 'سوق مطرح', 'باب البحرين', 'سوق الزل'];
+const DAILY0 = [[20, 0, 0, 0], [0, 30, 0, 0], [0, 0, 5, 0], [0, 0, 0, 1], [60, 0, 0, 0], [0, 60, 0, 0], [0, 0, 20, 0]];
+const WEEKLY0 = [[5, 25, 0, 0, ''], [15, 0, 5, 0, ''], [30, 0, 0, 1, ''], [50, 0, 15, 0, ''], [75, 0, 0, 0, 'box']];
+const SEASONS0 = [['national', '🇰🇼 هلا فبراير'], ['sa', '🇸🇦 اليوم الوطني السعودي'], ['om', '🇴🇲 العيد الوطني العُماني'], ['ae', '🇦🇪 عيد الاتحاد'], ['bh', '🇧🇭 العيد الوطني البحريني'], ['qa', '🇶🇦 اليوم الوطني القطري'], ['ramadan', '🌙 ليالي رمضان'], ['eid', '🎉 عيدية العيد'], ['summer', '🌊 موسم الغوص']];
+const GENS0 = [['', '—'], ['box', '📦 صندوق الجد'], ['palm', '🌴 نخلة'], ['trap', '🧺 قرقور'], ['cart', '🫓 عربانة'], ['kit', '👝 شنطة العدة']];
+const FEATS = [['race', '🏁 السباق'], ['missions', '📋 المهام'], ['ads', '📺 زر الإعلان'], ['decor', '✨ الزينة بالنهاية'], ['giftOrders', '🎁 طلبات الهدية'], ['special', '⭐ طلب خالد الخاص'], ['notif', '🔔 التنبيهات'], ['codes', '🎟️ زر كود الهدية']];
+const PACKC = [['starter_pack', '🎁 عرض البداية', 100, 100], ['gems_80', '💎 كيس جواهر', 80, 0], ['energy_200', '⚡ جرّة طاقة', 0, 200], ['gems_500', '💎 صندوق جواهر', 500, 0], ['souq_pack', '🏺 باقة السوق', 200, 100], ['gems_1200', '💎 خزنة جواهر', 1200, 0], ['month_card', '📅 بطاقة الشهر', 100, 0]];
+let CFG = {}, cfgLoaded = false, CODES = [];
+const hash = o => { const t = JSON.stringify(o); let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const dIn = ms => ms ? new Date(ms - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '';
+const dOut = (v, end) => v ? new Date(v + (end ? 'T23:59:59' : 'T00:00:00')).getTime() : 0;
+
+
+const EXPL = {"🔢 الأرقام": "كم طاقة عند اللاعب، كم ترجع بسرعة، كم ياخذ من الإعلان، وكم فلوس تعطي الطلبات. إذا اللاعبين يقولون «الطاقة تخلص بسرعة» هني تعدلها.", "🏆 جوايز": "جوايز السباق الأسبوعي، والجواهر اللي ياخذها اللاعب مع كل مستوى.", "🛒 أسعار الأجهزة والطاقة": "كم تكلّف كل ضغطة على الجهاز، وأسعار شراء الأجهزة والنخلة باللعبة.", "✨ الزينة بالنهاية": "لعبة الزينة اللي تبدا بعد آخر مكان: سعر كل زينة وجوايزها.", "🔨 أسعار الترميم": "رخّص أو غلّي ترميم كل مكان. مثلًا ٨٠ يعني أرخص بـ٢٠٪. ينفع إذا اللاعبين يعلقون بمكان معيّن.", "🎁 العيدية اليومية": "الهدية اللي ياخذها اللاعب كل يوم يفتح اللعبة (٧ أيام ورا بعض).", "🎪 المناسبات": "سوق الجمعة كل أسبوع، وتشغيل أو إطفاء المناسبات (هلا فبراير، رمضان، العيد…)، وتقدر تضيف مناسبة جديدة باسمك وتاريخك وجوايزك.", "🎨 ألوان اللعبة": "غيّر لون خلفية اللعبة أو لون الأزرار، مثلًا لون خاص بالعيد.", "🛑 وقّف اللعبة": "للطوارئ بس: إذا صار خلل كبير توقّف اللعبة عند الكل وتطلع لهم رسالة، لين تصلحها.", "🔌 الميزات": "شغّل أو طفّ أي ميزة: السباق، المهام، زر الإعلان، الزينة، طلبات الهدية، الطلب الخاص، التنبيهات، الأكواد.", "📣 رسالة للكل": "رسالة تطلع لكل لاعب مرة وحدة أول ما يفتح اللعبة. مثلًا: «جانا تحديث جديد».", "🎁 هدية": "هدية لكل اللاعبين (فلوس أو جواهر أو طاقة)، كل لاعب ياخذها مرة وحدة، وتقدر تحدد من متى لين متى.", "🎉 فعالية فلوس مضاعفة": "الطلبات تعطي فلوس ضعف (أو أكثر) لين التاريخ اللي تختاره، ويطلع شريط فوق باللعبة.", "📲 نافذة «حدّث اللعبة»": "تطلب من اللاعبين اللي عندهم نسخة قديمة يحدّثون، أو تجبرهم إذا النسخة قديمة وايد.", "🛍️ شنو داخل الباقات": "كم جواهر وطاقة داخل كل باقة شراء. السعر نفسه ما يتغير من هني (يتغير من ابل وقوقل).", "🔔 التنبيهات": "التذكير اليومي (الساعة والكلام)، وتنبيه لكل اللاعبين بوقت تختاره.", "🎟️ أكواد الهدايا": "سوّ كود (مثل BEIT2027) وانشره بالإنستقرام، واللاعب يكتبه باللعبة وياخذ الهدية.", "✏️ غيّر كلام اللعبة": "غيّر أي كلمة أو جملة باللعبة بدون تحديث.", "🧪 تجربة على نص اللاعبين": "جرّب أرقام مختلفة على نص اللاعبين وشوف بصفحة الأرقام أي مجموعة تلعب أكثر."};
+const cardC = (title, small, body) => {
+  const k = Object.keys(EXPL).find(x => title.startsWith(x)) || title;
+  return `<details class="card"><summary><h2>${title}${small ? `<small>${small}</small>` : ''}</h2><p class="why">${EXPL[k] || ''}</p></summary><div class="body">${body}</div></details>`;
+};
+const CFG_INTRO = `<div class="intro"><b>كل شي هني يوصل للاعبين بدون تحديث ولا مراجعة 🚀</b>أي شي تغيّره وتحفظه، يوصل للاعب أول ما يفتح اللعبة أو يرجع لها.<ul><li>الخانة الفاضية = مثل اللعبة الأصلية.</li><li>النقطة الخضرا ● جنب العنوان = عدّلت شي فيه.</li><li>ما يتغير من هني: أسعار الشراء بالفلوس، والأماكن والصور الجديدة (هذي تحتاج تحديث).</li><li>هدية للاعب واحد: من تبويب «اللاعبين» اضغط على اسمه.</li></ul></div><input id="q" placeholder="🔎 دوّر: طاقة، هدية، عيد، كود…"><div class="tools"><button id="openAll">افتح الكل</button><button id="closeAll">سكّر الكل</button></div>`;
+function cfgUi() {
+  const box = $('t-cfg');
+  box.querySelectorAll('details.card').forEach(d => d.classList.toggle('used', [...d.querySelectorAll('input,textarea')].some(e => ['number','text','date','datetime-local','textarea'].includes(e.type) && e.value.trim() !== '' && !e.id.startsWith('k_') && !['e_mult','a_pct'].includes(e.id))));
+  $('q').oninput = () => { const q = $('q').value.trim(); box.querySelectorAll('details.card').forEach(d => { const hit = !q || d.innerText.includes(q); d.style.display = hit ? '' : 'none'; if (q && hit) d.open = true; }); };
+  $('openAll').onclick = () => box.querySelectorAll('details.card').forEach(d => d.open = true);
+  $('closeAll').onclick = () => box.querySelectorAll('details.card').forEach(d => d.open = false);
+}
+
+async function loadCfg() {
+  try { const d = (await getDoc(doc(db, 'cfg', 'main'))).data(); CFG = d && d.j ? JSON.parse(d.j) : {}; cfgLoaded = true; }
+  catch (e) { $('t-cfg').innerHTML = card('⚠️ ما قدرت أقرا الإعدادات', '', '<div class="empty">' + (e.code || e.message) + '</div>'); return; }
+  drawCfg();
+}
+
+function drawCfg() {
+  const c = CFG, n = c.n || {}, f = c.f || {}, m = c.msg || {}, g = c.gift || {}, ev = c.ev || {}, u = c.upd || {}, ab = c.ab || {};
+  const v = x => x == null ? '' : esc(x);
+  $('t-cfg').innerHTML = CFG_INTRO + `<div class="f">` +
+    cardC('🔢 الأرقام', 'فاضي = مثل اللعبة', `<div class="g2">${NUMS.map(([k, t, d]) => `<div><label>${t}</label><input type="number" inputmode="decimal" id="n_${k}" placeholder="${d}" value="${v(n[k])}"></div>`).join('')}</div>`) +
+    NUMG.map(([title, sm, list]) => cardC(title, sm, `<div class="g2">${list.map(([k, t, d]) => `<div><label>${t}</label><input type="number" inputmode="decimal" id="n_${k}" placeholder="${d}" value="${v(n[k])}"></div>`).join('')}</div>`)).join('') +
+    cardC('🔨 أسعار الترميم', '١٠٠٪ = مثل اللعبة', `<div class="g2"><div><label>كل الأماكن ٪</label><input type="number" id="n_taskPct" placeholder="100" value="${v(n.taskPct)}"></div></div><div class="g2">${AREA_N.map((a, i) => `<div><label>${a} ٪</label><input type="number" id="n_tp${i}" placeholder="100" value="${v(n['tp' + i])}"></div>`).join('')}</div><p class="note">مثلاً ٨٠ = أرخص بـ٢٠٪. إذا شفت اللاعبين يوقفون عند مكان، رخّصه هني.</p>`) +
+    cardC('🎁 العيدية اليومية', 'فاضي = مثل اللعبة', `<table class="ft"><tr><th>اليوم</th><th>🪙</th><th>⚡</th><th>💎</th><th>🏺</th></tr>${DAILY0.map((d0, i) => { const d = (c.daily || [])[i] || {}; return `<tr><td>${i + 1}</td>${['c', 'e', 'g'].map((k, j) => `<td><input type="number" id="dl_${i}_${k}" placeholder="${d0[j] || ''}" value="${c.daily ? v(d[k] || '') : ''}" style="width:100%"></td>`).join('')}<td><input type="checkbox" id="dl_${i}_b" ${c.daily ? (d.b ? 'checked' : '') : (d0[3] ? 'checked' : '')}></td></tr>`; }).join('')}</table><p class="note">🏺 = غرشة طاقة كبيرة على اللوحة. إذا غيّرت يوم وحد، باقي الأيام تاخذ اللي مكتوب فوق.</p>`) +
+    cardC('🎪 المناسبات', 'سوق الجمعة والمناسبات الكبيرة', `<h3 style="font-size:14px;margin:0">سوق الجمعة (كل خميس لين السبت)</h3>${msTable('wk', c.weekly, WEEKLY0)}<h3 style="font-size:14px;margin:16px 0 4px">المناسبات اللي باللعبة</h3>${SEASONS0.map(([id, t]) => `<div class="sw"><span>${t}</span><input type="checkbox" id="so_${id}" ${(c.seasonOff || []).includes(id) ? '' : 'checked'}></div>`).join('')}<h3 style="font-size:14px;margin:16px 0 4px">مناسباتك</h3><div id="seasonsBox">${(c.seasons || []).map((x, i) => seasonForm(x, i)).join('')}</div><button class="btn" id="seasonAdd" style="width:100%;margin-top:8px;background:var(--card2);color:var(--ink);font-size:14px">➕ مناسبة جديدة</button>`) +
+    cardC('🎨 ألوان اللعبة', 'تتغير للاعبين أول ما يفتحون', `<div class="sw"><span>الخلفية</span><span><input type="color" id="col_bg" value="${(c.col || {}).bg || '#FFF4DE'}"> <label style="display:inline"><input type="checkbox" id="col_bg_on" ${(c.col || {}).bg ? 'checked' : ''}> غيّرها</label></span></div><div class="sw"><span>الأزرار</span><span><input type="color" id="col_main" value="${(c.col || {}).main || '#138A94'}"> <label style="display:inline"><input type="checkbox" id="col_main_on" ${(c.col || {}).main ? 'checked' : ''}> غيّرها</label></span></div>`) +
+    cardC('🛑 وقّف اللعبة', 'إذا صار خلل كبير', `<div class="sw"><span>اللعبة موقفة الحين</span><input type="checkbox" id="st_on" ${(c.stop || {}).on ? 'checked' : ''}></div><label>الكلام</label><input id="st_body" value="${v((c.stop || {}).body)}" placeholder="نصلّح شي باللعبة 🛠️ ارجع لنا بعد شوي، ولعبتك محفوظة 💛"><label>بس النسخ لين رقم (فاضي = كل النسخ)</label><input type="number" id="st_upTo" value="${v((c.stop || {}).upTo || '')}"><p class="note">اللاعبين يشوفون رسالة بدل اللعبة لين تشيل الصح وتحفظ. لعبتهم ما تضيع.</p>`) +
+    cardC('🔌 الميزات', 'شيل الصح عشان تطفيها', FEATS.map(([k, t]) => `<div class="sw"><span>${t}</span><input type="checkbox" id="f_${k}" ${f[k] === false ? '' : 'checked'}></div>`).join('')) +
+    cardC('📣 رسالة للكل', 'تطلع مرة وحدة لكل لاعب', `<label>العنوان</label><input id="m_title" value="${v(m.title)}" placeholder="خبر حلو 💛"><label>الكلام</label><textarea id="m_body">${v(m.body)}</textarea><label>الزر</label><input id="m_btn" value="${v(m.btn)}" placeholder="زين">`) +
+    cardC('🎁 هدية', 'كل لاعب ياخذها مرة وحدة', `<label>العنوان</label><input id="g_title" value="${v(g.title)}" placeholder="هدية لك 🎁"><label>الكلام</label><input id="g_body" value="${v(g.body)}" placeholder="هذي هدية من بيت جدنا"><div class="g2"><div><label>🪙 فلوس</label><input type="number" id="g_coins" value="${v(g.coins)}"></div><div><label>💎 جواهر</label><input type="number" id="g_gems" value="${v(g.gems)}"></div><div><label>⚡ طاقة</label><input type="number" id="g_energy" value="${v(g.energy)}"></div><div></div><div><label>من</label><input type="date" id="g_from" value="${dIn(g.from)}"></div><div><label>لين</label><input type="date" id="g_to" value="${dIn(g.to)}"></div></div>`) +
+    cardC('🎉 فعالية فلوس مضاعفة', 'شريط فوق باللعبة', `<div class="sw"><span>شغّالة</span><input type="checkbox" id="e_on" ${ev.on ? 'checked' : ''}></div><div class="g2"><div><label>كم ضعف</label><input type="number" step="0.5" id="e_mult" value="${v(ev.mult ?? 2)}"></div><div><label>لين</label><input type="date" id="e_to" value="${dIn(ev.to)}"></div></div><label>كلام الشريط</label><input id="e_banner" value="${v(ev.banner)}" placeholder="فلوس الطلبات ×2 لفترة محدودة! 🎉">`) +
+    cardC('📲 نافذة «حدّث اللعبة»', 'بأرقام النسخ (1.0.12 = 96)', `<div class="g2"><div><label>آخر نسخة (تطلب منهم يحدثون)</label><input type="number" id="u_latest" value="${v(u.latest)}"></div><div><label>أقل نسخة (إجبارية)</label><input type="number" id="u_min" value="${v(u.min)}"></div></div><label>الكلام</label><input id="u_body" value="${v(u.body)}" placeholder="فيه نسخة جديدة من بيت جدنا…">`) +
+    cardC('🛍️ شنو داخل الباقات', 'الأسعار نفسها تتغير من أبل وقوقل بس', PACKC.map(([id, t, g0, e0]) => `<div style="margin-top:8px;font-size:14px">${t}</div><div class="g2"><div><label>💎</label><input type="number" id="pk_${id}_g" placeholder="${g0}" value="${v(n['pk.' + id + '.g'])}"></div><div><label>⚡</label><input type="number" id="pk_${id}_e" placeholder="${e0}" value="${v(n['pk.' + id + '.e'])}"></div></div>`).join('') + `<div class="g2"><div><label>💎 بطاقة الشهر كل يوم</label><input type="number" id="pk_md" placeholder="20" value="${v(n.monthDaily)}"></div></div>`) +
+    cardC('🔔 التنبيهات', 'للي وافقوا على التنبيهات', `<div class="sw"><span>تذكير يومي (إذا ما فتح اللعبة)</span><input type="checkbox" id="r_on" ${(c.rem || {}).on === false ? '' : 'checked'}></div><div class="g2"><div><label>الساعة (٠–٢٣)</label><input type="number" id="r_hour" placeholder="18" value="${v((c.rem || {}).hour)}"></div></div><label>كلام التذكير</label><input id="r_body" value="${v((c.rem || {}).body)}" placeholder="أم سالم تسأل عنك 💛 البيت ينطرك، تعال كمل الترميم"><h3 style="font-size:14px;margin:16px 0 0">📣 تنبيه للكل بوقت تختاره</h3><label>العنوان</label><input id="p_title" value="${v((c.push || {}).title)}" placeholder="بيت جدنا 🏠"><label>الكلام</label><input id="p_body" value="${v((c.push || {}).body)}"><label>الوقت</label><input type="datetime-local" id="p_at" value="${(c.push || {}).at ? new Date((c.push || {}).at - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''}"><p class="note">يوصل لكل اللي فتحوا اللعبة بعد ما تحفظه، فحطه قبل الوقت بيوم أو يومين. وتنبيه «طاقتك تعبّت ⚡» يشتغل لحاله.</p>`) +
+    cardC('🎟️ أكواد الهدايا', 'اللاعب يكتب الكود من المتجر', `<div id="codesList"><div class="empty">قاعد أجيب الأكواد…</div></div><h3 style="font-size:14px;margin:14px 0 0">كود جديد</h3><div class="g2"><div><label>الكود</label><input id="k_code" placeholder="BEIT2027" style="text-transform:uppercase"></div><div><label>كم لاعب يقدر يستخدمه (٠ = بلا حد)</label><input type="number" id="k_max" placeholder="0"></div><div><label>🪙</label><input type="number" id="k_c"></div><div><label>💎</label><input type="number" id="k_g"></div><div><label>⚡</label><input type="number" id="k_e"></div><div></div><div><label>من</label><input type="date" id="k_from"></div><div><label>لين</label><input type="date" id="k_to"></div></div><button class="btn" id="kAdd" style="width:100%;margin-top:10px;background:var(--gold);color:#000">➕ أضف الكود</button><div class="ok" id="kOk"></div>`) +
+    cardC('✏️ غيّر كلام اللعبة', 'كل سطر: الكلام القديم => الجديد', `<textarea id="t_lines" style="min-height:110px" placeholder="يلا نبدأ => يلا نلعب">${v(Object.entries(c.t || {}).map(([a, b]) => a + ' => ' + b).join('\n'))}</textarea>`) +
+    cardC('🧪 تجربة على نص اللاعبين', 'المجموعة «b» تاخذ الأرقام اللي تحت', `<div class="g2"><div><label>اسم التجربة (فاضي = ماكو)</label><input id="a_id" value="${v(ab.id)}" placeholder="energy60"></div><div><label>كم ٪ بالمجموعة b</label><input type="number" id="a_pct" value="${v(ab.pct ?? 50)}"></div></div><label>أرقام المجموعة b (كل سطر: الاسم=الرقم)</label><textarea id="a_b" placeholder="energyMax=60">${v(Object.entries(ab.b || {}).map(([a, b]) => a + '=' + b).join('\n'))}</textarea><p class="note">أسماء الأرقام: ${NUMS.map(x => x[0]).join('، ')}. وبتبويب «الخطوات» اختار التجربة وقارن.</p>`) +
+    `<button class="btn save" id="cfgSave">💾 احفظ (يوصل للاعبين أول ما يفتحون اللعبة)</button><div class="ok" id="cfgOk"></div></div>`;
+  $('cfgSave').onclick = saveCfg;
+  $('kAdd').onclick = addCode;
+  wireSeasons();
+  loadCodes();
+  cfgUi();
+}
+
+async function loadCodes() {
+  try {
+    const snap = await getDocs(collection(db, 'codes'));
+    CODES = []; snap.forEach(d => CODES.push({ id: d.id, ...d.data() }));
+  } catch (e) { $('codesList').innerHTML = '<div class="empty">' + (e.code || e.message) + '</div>'; return; }
+  const now = Date.now();
+  $('codesList').innerHTML = CODES.length ? CODES.sort((a, b) => (b.t || 0) - (a.t || 0)).map(k => {
+    const gift = [k.coins ? fmt(k.coins) + ' 🪙' : '', k.gems ? fmt(k.gems) + ' 💎' : '', k.energy ? fmt(k.energy) + ' ⚡' : ''].filter(Boolean).join(' + ');
+    const state = k.to && k.to < now ? 'خلص وقته' : (k.from && k.from > now ? 'ما بدا' : 'شغّال');
+    return `<div class="row" style="cursor:default"><div class="av">🎟️</div><div class="m"><b style="direction:ltr;text-align:right">${esc(k.id)}</b><span>${gift} · ${state}${k.to ? ' لين ' + new Date(k.to).toLocaleDateString('ar-EG') : ''}</span></div><div class="e"><b>${fmt(k.n || 0)}${k.max ? ' / ' + fmt(k.max) : ''}</b>استخدموه<br><button data-del="${esc(k.id)}" style="margin-top:4px;background:var(--card2);color:var(--red);border:0;border-radius:9px;padding:4px 10px;font:inherit;font-size:12px">احذف</button></div></div>`;
+  }).join('') : '<div class="empty">ماكو أكواد للحين.</div>';
+  $('codesList').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (!confirm('تحذف الكود ' + b.dataset.del + '؟')) return;
+    try { await deleteDoc(doc(db, 'codes', b.dataset.del)); loadCodes(); } catch (e) { alert(e.code || e.message); }
+  });
+}
+
+async function addCode() {
+  const code = $('k_code').value.trim().toUpperCase().replace(/\s+/g, '');
+  const c = +$('k_c').value || 0, g = +$('k_g').value || 0, e = +$('k_e').value || 0;
+  if (!/^[A-Z0-9\u0600-\u06FF_-]{3,30}$/.test(code)) { $('kOk').textContent = 'الكود من ٣ لين ٣٠ حرف أو رقم، بدون مسافات'; return; }
+  if (!c && !g && !e) { $('kOk').textContent = 'حط فلوس أو جواهر أو طاقة'; return; }
+  if (CODES.some(k => k.id === code)) { $('kOk').textContent = 'هالكود موجود'; return; }
+  try {
+    await setDoc(doc(db, 'codes', code), { coins: c, gems: g, energy: e, max: +$('k_max').value || 0, n: 0, from: dOut($('k_from').value), to: dOut($('k_to').value, true), t: Date.now() });
+    $('kOk').textContent = '✅ انضاف ' + code; ['k_code', 'k_c', 'k_g', 'k_e', 'k_max', 'k_from', 'k_to'].forEach(i => $(i).value = ''); loadCodes();
+  } catch (er) { $('kOk').textContent = 'ما قدرت أضيف: ' + (er.code || er.message); }
+}
+
+function msTable(pre, cur, def) {
+  const rows = cur && cur.length ? cur.map(m => [m.p, m.e || 0, m.g || 0, m.b || 0, m.gen || '']) : def;
+  const filled = !!(cur && cur.length);
+  return `<table class="ft"><tr><th>نقاط</th><th>⚡</th><th>💎</th><th>🏺</th><th>جهاز</th></tr>${[0, 1, 2, 3, 4].map(i => { const r = rows[i] || [0, 0, 0, 0, '']; const val = (x) => filled && x ? x : ''; const ph = (x) => !filled && x ? x : ''; return `<tr><td><input type="number" id="${pre}_${i}_p" value="${val(r[0])}" placeholder="${ph(r[0])}" style="width:100%"></td><td><input type="number" id="${pre}_${i}_e" value="${val(r[1])}" placeholder="${ph(r[1])}" style="width:100%"></td><td><input type="number" id="${pre}_${i}_g" value="${val(r[2])}" placeholder="${ph(r[2])}" style="width:100%"></td><td><input type="checkbox" id="${pre}_${i}_b" ${r[3] ? 'checked' : ''}></td><td><select id="${pre}_${i}_gen" style="width:100%">${GENS0.map(([g, t]) => `<option value="${g}" ${r[4] === g ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr>`; }).join('')}</table>`;
+}
+function readMs(pre, keepDefault) {
+  const out = [];
+  for (let i = 0; i < 5; i++) {
+    const p = +$(pre + '_' + i + '_p').value || 0, e = +$(pre + '_' + i + '_e').value || 0, g = +$(pre + '_' + i + '_g').value || 0, b = $(pre + '_' + i + '_b').checked ? 1 : 0, gen = $(pre + '_' + i + '_gen').value;
+    if (p > 0 && (e || g || b || gen)) out.push({ p, e, g, b, ...(gen ? { gen } : {}) });
+  }
+  return out;
+}
+function seasonForm(x, i) {
+  const id = x.id || ('e' + Date.now().toString(36) + i);
+  return `<div class="card" style="background:var(--card2)" data-sid="${esc(id)}"><div class="g2"><div><label>الاسم</label><input class="s_name" value="${esc(x.name || '')}" placeholder="عيد الأم"></div><div><label>الإيموجي</label><input class="s_emoji" value="${esc(x.emoji || '🎉')}"></div><div><label>شكل التذكرة</label><input class="s_ticket" value="${esc(x.ticket || '🎟')}"></div><div></div><div><label>من</label><input type="date" class="s_from" value="${dIn(x.from)}"></div><div><label>لين</label><input type="date" class="s_to" value="${dIn(x.to ? x.to - 1 : 0)}"></div></div><label>الكلام</label><input class="s_blurb" value="${esc(x.blurb || '')}" placeholder="كل طلب يعطيك تذاكر 🎟">${msTable('sm_' + id, x.ms, WEEKLY0)}<button class="btn s_del" style="width:100%;margin-top:8px;background:transparent;color:var(--red);font-size:13px">احذف المناسبة</button></div>`;
+}
+function wireSeasons() {
+  $('seasonAdd').onclick = () => { $('seasonsBox').insertAdjacentHTML('beforeend', seasonForm({}, Date.now() % 1000)); wireSeasons(); };
+  $('seasonsBox').querySelectorAll('.s_del').forEach(b => b.onclick = () => b.closest('[data-sid]').remove());
+}
+
+async function saveCfg() {
+  const val = id => $(id).value.trim();
+  const num = id => { const x = val(id); return x === '' ? undefined : Number(x); };
+  const c = {};
+  const n = {}; NUMS.forEach(([k]) => { const x = num('n_' + k); if (x !== undefined && !isNaN(x)) n[k] = x; }); if (Object.keys(n).length) c.n = n;
+  const f = {}; FEATS.forEach(([k]) => { if (!$('f_' + k).checked) f[k] = false; }); if (Object.keys(f).length) c.f = f;
+  NUMG.forEach(([, , list]) => list.forEach(([k]) => { const x = num('n_' + k); if (x !== undefined && !isNaN(x)) { c.n = c.n || {}; c.n[k] = x; } }));
+  ['taskPct', ...AREA_N.map((_, i) => 'tp' + i)].forEach(k => { const x = num('n_' + k); if (x !== undefined && !isNaN(x) && x > 0) { c.n = c.n || {}; c.n[k] = x; } });
+  {
+    let any = false;
+    const days = DAILY0.map((d0, i) => {
+      const r = { c: num(`dl_${i}_c`), e: num(`dl_${i}_e`), g: num(`dl_${i}_g`), b: $(`dl_${i}_b`).checked ? 1 : 0 };
+      if (r.c !== undefined || r.e !== undefined || r.g !== undefined || (!!r.b) !== !!d0[3]) any = true;
+      return r;
+    });
+    if (any) c.daily = days.map((r, i) => { const d0 = DAILY0[i]; const typed = r.c !== undefined || r.e !== undefined || r.g !== undefined; return typed ? { c: r.c || 0, e: r.e || 0, g: r.g || 0, b: r.b } : { c: d0[0], e: d0[1], g: d0[2], b: r.b }; });
+  }
+  { const w = readMs('wk'); if (w.length) c.weekly = w; }
+  { const off = SEASONS0.map(([id]) => id).filter(id => !$('so_' + id).checked); if (off.length) c.seasonOff = off; }
+  {
+    const list = [];
+    $('seasonsBox').querySelectorAll('[data-sid]').forEach(el => {
+      const id = el.dataset.sid, q = k => el.querySelector('.' + k).value.trim();
+      const ms = readMs('sm_' + id);
+      if (q('s_name') && q('s_from') && q('s_to') && ms.length) list.push({ id, name: q('s_name'), emoji: q('s_emoji') || '🎉', ticket: q('s_ticket') || '🎟', blurb: q('s_blurb'), from: dOut(q('s_from')), to: dOut(q('s_to'), true) + 1000, ms });
+    });
+    if (list.length) c.seasons = list;
+  }
+  { const col = {}; if ($('col_bg_on').checked) col.bg = $('col_bg').value; if ($('col_main_on').checked) col.main = $('col_main').value; if (Object.keys(col).length) c.col = col; }
+  if ($('st_on').checked) c.stop = { on: true, body: val('st_body'), upTo: num('st_upTo') || 0 };
+  PACKC.forEach(([id]) => ['g', 'e'].forEach(k => { const x = num('pk_' + id + '_' + k); if (x !== undefined && !isNaN(x)) { c.n = c.n || {}; c.n['pk.' + id + '.' + k] = x; } }));
+  { const x = num('pk_md'); if (x !== undefined && !isNaN(x)) { c.n = c.n || {}; c.n.monthDaily = x; } }
+  const rem = { on: $('r_on').checked, hour: num('r_hour') ?? 18, body: val('r_body') };
+  if (!rem.on || rem.hour !== 18 || rem.body) c.rem = rem;
+  const pAt = val('p_at') ? new Date(val('p_at')).getTime() : 0;
+  if (val('p_body') && pAt) c.push = { title: val('p_title'), body: val('p_body'), at: pAt };
+  const m = { title: val('m_title'), body: val('m_body'), btn: val('m_btn') };
+  if (m.body) c.msg = { ...m, id: hash(m) };
+  const g = { title: val('g_title'), body: val('g_body'), coins: num('g_coins') || 0, gems: num('g_gems') || 0, energy: num('g_energy') || 0, from: dOut(val('g_from')), to: dOut(val('g_to'), true) };
+  if (g.coins || g.gems || g.energy) c.gift = { ...g, id: hash(g) };
+  const ev = { on: $('e_on').checked, mult: num('e_mult') || 2, banner: val('e_banner'), to: dOut(val('e_to'), true) };
+  if (ev.on) c.ev = ev;
+  const u = { latest: num('u_latest') || 0, min: num('u_min') || 0, body: val('u_body') || undefined };
+  if (u.latest || u.min) c.upd = u;
+  const t = {}; val('t_lines').split('\n').forEach(l => { const i = l.indexOf('=>'); if (i > 0) { const a = l.slice(0, i).trim(), b = l.slice(i + 2).trim(); if (a) t[a] = b; } }); if (Object.keys(t).length) c.t = t;
+  const abId = val('a_id');
+  if (abId) {
+    const b = {}; val('a_b').split('\n').forEach(l => { const i = l.indexOf('='); if (i > 0) { const k = l.slice(0, i).trim(), x = Number(l.slice(i + 1)); if (k && !isNaN(x)) b[k] = x; } });
+    c.ab = { id: abId, pct: num('a_pct') ?? 50, b };
+  }
+  if (c.stop && !(CFG.stop || {}).on && !confirm('اللعبة بتوقف عند كل اللاعبين لين تشيل الصح. متأكد؟')) return;
+  $('cfgSave').disabled = true; $('cfgOk').textContent = '';
+  try {
+    await setDoc(doc(db, 'cfg', 'main'), { j: JSON.stringify(c), t: Date.now() });
+    CFG = c; drawCfg(); $('cfgOk').textContent = '✅ انحفظ. اللاعبين يشوفونه أول ما يفتحون اللعبة.';
+  } catch (e) { $('cfgSave').disabled = false; $('cfgOk').textContent = 'ما قدرت أحفظ: ' + (e.code || e.message); }
+}
+</script>
+
+</body>
+</html>
