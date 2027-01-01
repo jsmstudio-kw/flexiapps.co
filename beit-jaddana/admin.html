@@ -267,7 +267,9 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const DAY = 864e5;
 const PACKS = { starter_pack: ['🎁 عرض البداية', 0.99], gems_80: ['💎 كيس جواهر', 0.99], energy_200: ['⚡ جرّة طاقة', 1.99], gems_500: ['💎 صندوق جواهر', 4.99], souq_pack: ['🏺 باقة السوق', 4.99], gems_1200: ['💎 خزنة جواهر', 9.99], month_card: ['📅 بطاقة الشهر', 6.99] };
-const AREAS = ['الحوش', 'الديوانية', 'المطبخ', 'دكان بو فهد', 'البحر', 'سوق المباركية', 'سوق واقف 🇶🇦', 'سوق الذهب 🇦🇪', 'سوق مطرح 🇴🇲', 'باب البحرين 🇧🇭', 'سوق الزل 🇸🇦'];
+const AREAS = ['الحوش', 'الديوانية', 'المطبخ', 'دكان بو فهد', 'البحر', 'سوق المباركية', 'سوق واقف 🇶🇦', 'سوق الذهب 🇦🇪', 'سوق مطرح 🇴🇲', 'باب البحرين 🇧🇭', 'سوق الزل 🇸🇦', 'بيت بو فهد','بيت النوخذة','قلعة نزوى 🇴🇲','كتّاب الملا','بيت أهل خالد ونورة','جدة التاريخية 🇸🇦','بيت أم ناصر','المحرق 🇧🇭','بيت خالد الجديد','حي الفهيدي 🇦🇪','العرس 💍'];
+fetch('/beit-jaddana/places/places.json?t=' + Date.now()).then(r => r.json()).then(d => (d.areas || []).forEach(a => AREAS.push(a.name))).catch(() => {});
+
 
 let tab = localStorage.getItem('bj.tab') || 'nums';
 let seg = localStorage.getItem('bj.seg') || 'anon';
