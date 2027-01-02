@@ -245,6 +245,22 @@
     .hero .v{font-size:54px}
     .links{grid-template-columns:repeat(3,1fr)}
   }
+
+  /* 🎛️ game tab: folded cards, tables and pairs (same look as the rest) */
+  details.fold2 > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  details.fold2 > summary::-webkit-details-marker{display:none}
+  details.fold2 > summary .why{margin:2px 0 0}
+  details.fold2 .chev{color:var(--muted);font-size:20px;transition:transform .2s}
+  details.fold2[open] .chev{transform:rotate(180deg)}
+  details.fold2 .body{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+  .card h3 + .why{margin-bottom:6px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ft{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+  .ft th{color:var(--muted);font-weight:500;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
+  .ft td{padding:5px 3px;border-bottom:1px solid var(--line)}
+  .ft input[type=number],.ft select{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 5px;font-size:14px;background:var(--card2);color:var(--ink);text-align:center}
+  .ft input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
+  main h2 + p.muted{text-align:right}
 </style>
 </head>
 <body>
@@ -267,15 +283,14 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const DAY = 864e5;
 const PACKS = { starter_pack: ['🎁 عرض البداية', 0.99], gems_80: ['💎 كيس جواهر', 0.99], energy_200: ['⚡ جرّة طاقة', 1.99], gems_500: ['💎 صندوق جواهر', 4.99], souq_pack: ['🏺 باقة السوق', 4.99], gems_1200: ['💎 خزنة جواهر', 9.99], month_card: ['📅 بطاقة الشهر', 6.99] };
-const AREAS = ['الحوش', 'الديوانية', 'المطبخ', 'دكان بو فهد', 'البحر', 'سوق المباركية', 'سوق واقف 🇶🇦', 'سوق الذهب 🇦🇪', 'سوق مطرح 🇴🇲', 'باب البحرين 🇧🇭', 'سوق الزل 🇸🇦', 'بيت بو فهد','بيت النوخذة','قلعة نزوى 🇴🇲','كتّاب الملا','بيت أهل خالد ونورة','جدة التاريخية 🇸🇦','بيت أم ناصر','المحرق 🇧🇭','بيت خالد الجديد','حي الفهيدي 🇦🇪','العرس 💍'];
-fetch('/beit-jaddana/places/places.json?t=' + Date.now()).then(r => r.json()).then(d => (d.areas || []).forEach(a => AREAS.push(a.name))).catch(() => {});
-
+const AREAS = ['الحوش', 'الديوانية', 'المطبخ', 'دكان بو فهد', 'البحر', 'سوق المباركية', 'سوق واقف 🇶🇦', 'سوق الذهب 🇦🇪', 'سوق مطرح 🇴🇲', 'باب البحرين 🇧🇭', 'سوق الزل 🇸🇦','بيت بو فهد','بيت النوخذة','قلعة نزوى 🇴🇲','كتّاب الملا','بيت أهل خالد ونورة','جدة التاريخية 🇸🇦','بيت أم ناصر','المحرق 🇧🇭','بيت خالد الجديد','حي الفهيدي 🇦🇪','العرس 💍'];
+fetch('places/places.json?t=' + Date.now()).then((r) => r.json()).then((d) => { (d.areas || []).forEach((a) => AREAS.push(a.name)); if (loaded) render(); }).catch(() => {});
 
 let tab = localStorage.getItem('bj.tab') || 'nums';
 let seg = localStorage.getItem('bj.seg') || 'anon';
 let board = localStorage.getItem('bj.board') || 'all';
 let sortBy = localStorage.getItem('bj.sort') || 'recent';
-let P = [], EV = [], hidden = [], loaded = false, loading = false, act = null, q = '';
+let P = [], TEST = [], TESTEV = [], EV = [], hidden = [], loaded = false, loading = false, act = null, q = '';
 
 // Kuwait time (UTC+3), whatever the phone's own clock says
 const kwDay = (t) => new Date(t + 3 * 36e5).toISOString().slice(0, 10);
@@ -320,6 +335,17 @@ function build(saves, evs) {
       test: x.tst || (hidden.includes(x.id) ? 'mine' : '') || (ev.length && ev.every((e) => e.dev) ? ev[0].dev : ''),
     });
   }
+  // 🧪 test players: test phones, the bot, the web copy, your own phones, and everyone who played before the game was out
+  // (Google Play: 25 Dec 2026 · App Store: 30 Dec 2026, Kuwait time)
+  const REL = { android: Date.parse('2026-12-25T00:00:00+03:00'), ios: Date.parse('2026-12-30T00:00:00+03:00') };
+  out.forEach((p) => {
+    if (!p.test && p.os === 'web') p.test = 'web';
+    if (!p.test && p.first && p.first < (REL[p.os] || REL.android)) p.test = 'early';
+  });
+  const known = new Set(out.map((p) => p.id));
+  TEST = out.filter((p) => p.test);
+  // phones that only sent steps (no save) before the release, or test phones
+  TESTEV = evs.filter((e) => !known.has(e.uid) && (e.dev || e.os === 'web' || (e.t0 && e.t0 < (REL[e.os] || REL.android))));
   P = out.filter((p) => !p.test);
   loaded = true;
 }
@@ -333,14 +359,15 @@ function load() {
 function render() {
   const m = $('#app'); m.replaceChildren();
   const tabs = el('div', 'tabs');
-  for (const [k, t] of [['nums', '📊 الأرقام'], ['players', '👥 اللاعبين'], ['steps', '🚦 الخطوات'], ['game', '🎛️ اللعبة']]) {
+  if (tab === 'steps') tab = 'nums';
+  for (const [k, t] of [['nums', '📊 الأرقام'], ['players', '👥 اللاعبين'], ['game', '🎛️ اللعبة']]) {
     const b = el('button', tab === k ? 'on' : '', t);
     b.onclick = () => { tab = k; localStorage.setItem('bj.tab', k); render(); window.scrollTo(0, 0); };
     tabs.append(b);
   }
   m.append(tabs);
   if (!loaded) { m.append(el('div', 'muted', 'قاعد يحمّل…')); return; }
-  ({ nums, players: playersTab, steps: stepsTab, game: gameTab }[tab] || nums)(m);
+  ({ nums, players: playersTab, game: gameTab }[tab] || nums)(m);
 }
 
 function kpi(c, ic, l, v, s) {
@@ -468,6 +495,10 @@ function nums(m) {
   fold.append(fh, el('span', 'chev', '⌄'));
   fold.onclick = () => { fold.replaceWith(playTimeCard()); };
   m.append(fold);
+  const f2 = el('div', 'card fold'); const f2h = el('div'); f2h.append(el('h3', null, '🚦 وين يوقف اللاعب الجديد'), el('div', 'why', 'خطوة خطوة من أول ما يفتح اللعبة · اضغط وتفتح'));
+  f2.append(f2h, el('span', 'chev', '⌄'));
+  f2.onclick = () => { const x = el('div'); frame(x, '🚦 وين يوقف اللاعب الجديد', 'خطوة خطوة من أول ما يفتح اللعبة، ووين وصلوا بالبيت والأماكن', 'steps,game'); f2.replaceWith(...x.childNodes); };
+  m.append(f2);
 
   const rf = el('button', 'big', '🔄 حدّث الأرقام'); rf.style.cssText = 'width:100%;margin:4px 0 12px'; rf.onclick = () => { load(); toast('قاعد يحدّث…'); }; m.append(rf);
 
@@ -582,6 +613,28 @@ function playerRow(p, rank) {
   return r;
 }
 
+function testCard() {
+  const why = { early: 'لعب قبل ما تنزل اللعبة', web: 'نسخة الويب', mine: 'جهازك', bot: 'البوت' };
+  const n = TEST.length + TESTEV.length;
+  const c = el('div', 'card fold'); const h = el('div'); h.append(el('h3', null, '🧪 لاعبين التجربة · ' + n), el('div', 'why', n ? 'مو داخلين بالأرقام · اضغط وتشوفهم وتمسحهم' : 'ماكو أحد'));
+  c.append(h, el('span', 'chev', '⌄'));
+  if (!n) return c;
+  c.onclick = () => {
+    const x = cardH('🧪 لاعبين التجربة · ' + n, 'أجهزة التجربة واللي لعبوا قبل ما تنزل اللعبة (قوقل ٢٥ ديسمبر · أبل ٣٠ ديسمبر). اللاعبين الحقيقيين ما ينلمسون.');
+    TEST.forEach((p) => { const r = el('div', 'sw'); r.append(el('span', null, (p.reg ? '👤 ' + p.name : '👻 ' + code(p.id)) + ' ' + plat(p) + ' · مستوى ' + p.lv), el('span', 's nt', why[p.test] || 'تجربة')); x.append(r); });
+    if (TESTEV.length) x.append(el('div', 'note', '+ ' + TESTEV.length + ' جهاز فتح اللعبة بس (بدون حفظ) وقت التجربة'));
+    const b = el('button', 'big', '🗑️ امسحهم كلهم (' + n + ')'); b.style.cssText = 'width:100%;margin-top:12px;background:#E0453A;color:#fff';
+    b.onclick = async () => {
+      if (!confirm('تمسح ' + n + ' من لاعبين التجربة نهائياً؟ ما يرجعون. اللاعبين الحقيقيين ما ينلمسون.')) return;
+      b.disabled = true; b.textContent = 'قاعد يمسح…';
+      const r = await act.purge(TEST.map((p) => p.id), [...TEST.flatMap((p) => p.ev.map((e) => e.id)), ...TESTEV.map((e) => e.id)]);
+      toast('انمسح ' + r.ok + (r.bad ? ' · ما انمسح ' + r.bad : '') + ' ✅'); load();
+    };
+    x.append(b); c.replaceWith(x);
+  };
+  return c;
+}
+
 function playersTab(m) {
   m.append(dailyCard());
   const wk = Date.now() - 7 * DAY;
@@ -616,6 +669,7 @@ function playersTab(m) {
     if (!L.length) list.append(el('div', 'muted', 'ما فيه أحد'));
   };
   draw();
+  m.append(testCard());
 }
 
 // a player's card: details + 🎁 gift
@@ -643,23 +697,249 @@ function sheet(p) {
   document.body.append(bg);
 }
 
-// ------------------------------------------------------------ 🚦 steps + 🎛️ game: the controls from before, in the same look
+// ------------------------------------------------------------ 🎛️ game — same look and order as عتوي's
+// The game reads /cfg/main (field j = JSON). Empty box = the game's own default.
+const NUMS = [
+  ['energyMax', '⚡ الطاقة المليانة', 50], ['regenSec', '⏱️ ثواني لكل ⚡ ترجع', 120], ['levelUpEnergy', '⚡ مع كل مستوى', 10],
+  ['freeEnergyCap', '⚡ حد الطاقة المجانية', 100], ['adEnergy', '📺 ⚡ من الإعلان', 20], ['coinPct', '🪙 فلوس الطلبات ٪', 100],
+  ['giftPct', '🎁 طلبات الهدية ٪', 10], ['giftMin', '🎁 دقايق طلب الهدية', 15], ['specialGems', '⭐ 💎 الطلب الخاص', 5],
+  ['specialEvery', '⭐ طلب خاص كل كم طلب', 10], ['missionGems', '📋 💎 المهمة', 2], ['missionEnergy', '📋 ⚡ المهمة', 5],
+  ['missionBonus', '📋 💎 الثلاث مهام', 10], ['palmFillPrice', '🌴 💎 تعبية النخلة', 3], ['genSkipPrice', '💎 تشغيل الجهاز', 3],
+  ['storageSlotPrice', '📦 💎 خانة المخزن', 10],
+];
+const NUMG = [
+  ['🏆 جوايز السباق والمستويات', 'كم جواهر ياخذ الفايز بالسباق الأسبوعي، ومع كل مستوى', [['race1', '🥇 الأول', 100], ['race2', '🥈 الثاني', 60], ['race3', '🥉 الثالث', 40], ['race10', 'من ٤ لين ١٠', 15], ['raceRest', 'الباقين', 5], ['levelGems', '💎 مع كل مستوى', 3]]],
+  ['🛒 أسعار الأجهزة والطاقة', 'كم تكلّف كل ضغطة على الجهاز، وأسعار شراء الأجهزة والنخلة', [['tapEnergy', '⚡ لكل ضغطة جهاز', 1], ['genCoinBase', '🪙 الجهاز: البداية', 150], ['genCoinStep', '🪙 زيادة كل مستوى', 50], ['genGemBase', '💎 الجهاز: البداية', 25], ['genGemMax', '💎 الجهاز: أعلى سعر', 99], ['palmGemBase', '💎 النخلة: البداية', 40], ['palmGemMax', '💎 النخلة: أعلى سعر', 120]]],
+  ['✨ الزينة بالنهاية', 'لعبة الزينة اللي تبدا بعد آخر مكان', [['decorBase', '🪙 سعر أول زينة', 800], ['decorStep', '🪙 زيادة كل مكان', 150], ['decorGems', '💎 مع كل زينة', 2], ['decorBonus', '💎 هدية كل خامس زينة', 10]]],
+  ['⏱️ الطلبات المستعجلة والكبيرة', 'المستعجل يعطي ضعف الفلوس، والكبير فيه صندوق جواهر وطاقة', [['rushPct', '⏱️ المستعجل ٪', 12], ['rushMin', '⏱️ دقايق المستعجل', 6], ['bigPct', '🧺 الكبير ٪', 10], ['bigGems', '🧺 💎 صندوقه', 5], ['bigEnergy', '🧺 ⚡ صندوقه', 15]]],
+];
+const FEATS = [['race', '🏁 السباق الأسبوعي'], ['missions', '📋 المهام اليومية'], ['ads', '📺 زر الإعلان'], ['decor', '✨ الزينة بالنهاية'], ['giftOrders', '🎁 طلبات الهدية'], ['special', '⭐ طلب خالد الخاص'], ['rushOrders', '⏱️ الطلبات المستعجلة'], ['bigOrders', '🧺 الطلبات الكبيرة'], ['notif', '🔔 التنبيهات'], ['codes', '🎟️ زر كود الهدية']];
+const DAILY0 = [[20, 0, 0, 0], [0, 30, 0, 0], [0, 0, 5, 0], [0, 0, 0, 1], [60, 0, 0, 0], [0, 60, 0, 0], [0, 0, 20, 0]];
+const WEEKLY0 = [[5, 25, 0, 0, ''], [15, 0, 5, 0, ''], [30, 0, 0, 1, ''], [50, 0, 15, 0, ''], [75, 0, 0, 0, 'box']];
+const SEASONS0 = [['national', '🇰🇼 هلا فبراير'], ['sa', '🇸🇦 اليوم الوطني السعودي'], ['om', '🇴🇲 العيد الوطني العُماني'], ['ae', '🇦🇪 عيد الاتحاد'], ['bh', '🇧🇭 العيد الوطني البحريني'], ['qa', '🇶🇦 اليوم الوطني القطري'], ['ramadan', '🌙 ليالي رمضان'], ['eid', '🎉 عيدية العيد'], ['summer', '🌊 موسم الغوص']];
+const GENS0 = [['', '—'], ['box', '📦 صندوق الجد'], ['palm', '🌴 نخلة'], ['trap', '🧺 قرقور'], ['cart', '🫓 عربانة'], ['kit', '👝 شنطة العدة']];
+const PACKC = [['starter_pack', '🎁 عرض البداية', 100, 100], ['gems_80', '💎 كيس جواهر', 80, 0], ['energy_200', '⚡ جرّة طاقة', 0, 200], ['gems_500', '💎 صندوق جواهر', 500, 0], ['souq_pack', '🏺 باقة السوق', 200, 100], ['gems_1200', '💎 خزنة جواهر', 1200, 0], ['month_card', '📅 بطاقة الشهر', 100, 0]];
+let CFG = {}, cfgLoaded = false, cfgErr = '', CODES = null;
+const $i = (id) => document.getElementById(id);
+const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hash = (o) => { const t = JSON.stringify(o); let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const dIn = (ms) => ms ? new Date(ms - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '';
+const dOut = (v, end) => v ? new Date(v + (end ? 'T23:59:59' : 'T00:00:00')).getTime() : 0;
+const isOn = (id) => $i(id)?.classList.contains('on');
+
+// small builders in عتوي's look
+const H = {
+  tg: (id, t, on) => `<div class="sw"><span>${t}</span><button class="tg${on ? ' on' : ''}" id="${id}" data-tg></button></div>`,
+  nb: (id, t, ph, v) => `<div class="sw"><span>${t}</span><input class="n" type="number" inputmode="decimal" id="${id}" placeholder="${ph}" value="${esc(v)}"></div>`,
+  in: (id, ph, v, type = 'text') => `<input class="q2" type="${type}" id="${id}" placeholder="${esc(ph)}" value="${esc(v)}">`,
+  ta: (id, ph, v, rows = 3) => `<textarea class="q" rows="${rows}" id="${id}" placeholder="${esc(ph)}">${esc(v)}</textarea>`,
+  lb: (t) => `<div class="muted" style="text-align:right;margin:6px 2px 0">${t}</div>`,
+  card: (title, why, body) => `<div class="card"><h3>${title}</h3>${why ? `<div class="why">${why}</div>` : ''}${body}</div>`,
+  fold: (title, why, body) => `<details class="card fold2"><summary><div><h3>${title}</h3>${why ? `<div class="why">${why}</div>` : ''}</div><span class="chev">⌄</span></summary><div class="body">${body}</div></details>`,
+  save: (t = '💾 احفظ') => `<button class="big" data-save style="width:100%;margin-top:12px">${t}</button>`,
+  sec: (t, why) => `<h2>${t}</h2>${why ? `<p class="muted">${why}</p>` : ''}`,
+};
+
+function msTable(pre, cur, def) {
+  const rows = cur && cur.length ? cur.map((m) => [m.p, m.e || 0, m.g || 0, m.b || 0, m.gen || '']) : def;
+  const filled = !!(cur && cur.length);
+  return `<table class="ft"><tr><th>نقاط</th><th>⚡</th><th>💎</th><th>🏺</th><th>جهاز</th></tr>${[0, 1, 2, 3, 4].map((i) => { const r = rows[i] || [0, 0, 0, 0, '']; const val = (x) => filled && x ? x : ''; const ph = (x) => !filled && x ? x : ''; return `<tr><td><input type="number" id="${pre}_${i}_p" value="${val(r[0])}" placeholder="${ph(r[0])}"></td><td><input type="number" id="${pre}_${i}_e" value="${val(r[1])}" placeholder="${ph(r[1])}"></td><td><input type="number" id="${pre}_${i}_g" value="${val(r[2])}" placeholder="${ph(r[2])}"></td><td><input type="checkbox" id="${pre}_${i}_b" ${r[3] ? 'checked' : ''}></td><td><select id="${pre}_${i}_gen">${GENS0.map(([g, t]) => `<option value="${g}" ${r[4] === g ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr>`; }).join('')}</table>`;
+}
+function readMs(pre) {
+  const out = [];
+  for (let i = 0; i < 5; i++) {
+    const p = +$i(pre + '_' + i + '_p').value || 0, e = +$i(pre + '_' + i + '_e').value || 0, g = +$i(pre + '_' + i + '_g').value || 0, b = $i(pre + '_' + i + '_b').checked ? 1 : 0, gen = $i(pre + '_' + i + '_gen').value;
+    if (p > 0 && (e || g || b || gen)) out.push({ p, e, g, b, ...(gen ? { gen } : {}) });
+  }
+  return out;
+}
+function seasonForm(x, i) {
+  const id = x.id || ('e' + Date.now().toString(36) + i);
+  return `<div class="card" style="background:var(--card2)" data-sid="${esc(id)}">${H.lb('الاسم')}<input class="q2 s_name" value="${esc(x.name || '')}" placeholder="عيد الأم">${H.lb('الإيموجي · شكل التذكرة')}<div class="g2"><input class="q2 s_emoji" value="${esc(x.emoji || '🎉')}"><input class="q2 s_ticket" value="${esc(x.ticket || '🎟')}"></div>${H.lb('من · لين')}<div class="g2"><input type="date" class="q2 s_from" value="${dIn(x.from)}"><input type="date" class="q2 s_to" value="${dIn(x.to ? x.to - 1 : 0)}"></div>${H.lb('الكلام')}<input class="q2 s_blurb" value="${esc(x.blurb || '')}" placeholder="كل طلب يعطيك تذاكر 🎟">${msTable('sm_' + id, x.ms, WEEKLY0)}<button class="s_del" style="width:100%;margin-top:8px;background:transparent;border:0;color:var(--red);font-size:13px;padding:8px">🗑️ احذف المناسبة</button></div>`;
+}
+
+function gameTab(m) {
+  if (!cfgLoaded) { m.append(el('div', 'muted', cfgErr ? 'ما قدرت أقرا الإعدادات (' + cfgErr + ')' : 'قاعد يحمّل…')); if (!cfgErr) act.loadCfg(); return; }
+  const c = CFG, n = c.n || {}, f = c.f || {}, ms = c.msg || {}, g = c.gift || {}, ev = c.ev || {}, u = c.upd || {}, ab = c.ab || {}, rem = c.rem || {}, pu = c.push || {}, st = c.stop || {}, col = c.col || {};
+  const NPLACES = AREAS.length;
+  const html =
+    H.sec('⚙️ الإعدادات') +
+    H.card('🔘 شغّل وطفّي', 'يتغير عند اللاعبين أول ما يفتحون اللعبة', FEATS.map(([k, t]) => H.tg('f_' + k, t, f[k] !== false)).join('')) +
+    H.card('🔢 الأرقام', 'الخانة الفاضية = مثل اللعبة', NUMS.map(([k, t, d]) => H.nb('n_' + k, t, d, n[k])).join('') + H.save()) +
+    H.card('🔒 أشياء ثابتة', 'هذي ما تتغير من هني — قول لـ Claude',
+      `<div class="sw"><span>🔐 حفظ اللعبة (قوقل بلاي وقيم سنتر)</span><span class="s on">شغّال</span></div>` +
+      `<div class="sw"><span>🛒 المتجر والباقات</span><span class="s on">شغّال</span></div>` +
+      `<div class="sw"><span>🗺️ الأماكن</span><span class="s nt">${NPLACES} مكان</span></div>` +
+      `<div class="sw"><span>🌐 أماكن تنزل من الموقع</span><span class="s nt">${Math.max(0, NPLACES - 22)} مكان</span></div>` +
+      `<div class="sw"><span>⬆️ نافذة «حدّث اللعبة»</span><span class="s nt">${u.latest ? 'للي نسختهم أقدم من ' + u.latest : 'طافية'}</span></div>` +
+      `<div class="sw"><span>🛑 اللعبة موقفة</span><span class="s ${st.on ? 'off' : 'on'}">${st.on ? 'موقفة' : 'لا، شغّالة'}</span></div>`) +
+    H.fold('🗂️ أرقام ثانية', 'الجوايز، أسعار الأجهزة، الزينة، الطلبات المستعجلة — اضغط وتفتح',
+      NUMG.map(([t, why, list]) => `<h3 style="margin-top:14px">${t}</h3><div class="why">${why}</div>` + list.map(([k, tt, d]) => H.nb('n_' + k, tt, d, n[k])).join('')).join('') + H.save()) +
+
+    H.sec('📣 رسايل للاعبين', 'رسالة تطلع داخل اللعبة، تنبيه يوصل للجوال، ونافذة «حدّث اللعبة»') +
+    H.card('📣 رسالة لكل اللاعبين', 'تطلع مرة وحدة لكل لاعب أول ما يفتح اللعبة',
+      H.in('m_title', 'العنوان (مثلاً: خبر حلو 💛)', ms.title) + H.ta('m_body', 'الكلام (مثلاً: نزلت أماكن جديدة 🎉)', ms.body) + H.in('m_btn', 'كلام الزر (مثلاً: زين)', ms.btn) +
+      H.save('💾 احفظ الرسالة') + (ms.body ? `<button class="big" id="m_clear" style="width:100%;margin-top:8px">🗑️ شيل الرسالة</button>` : '')) +
+    H.card('🔔 التنبيهات', 'للي وافقوا على التنبيهات',
+      H.tg('r_on', '🔔 التذكير اليومي (إذا ما فتح اللعبة)', rem.on !== false) + H.nb('r_hour', '⏰ الساعة (٠–٢٣)', 18, rem.hour) +
+      H.lb('كلام التذكير (فاضي = الكلام العادي)') + H.in('r_body', 'أم سالم تسأل عنك 💛 البيت ينطرك', rem.body) +
+      `<h3 style="margin-top:14px">📣 تنبيه لكل اللاعبين بوقت تختاره</h3>` + H.in('p_title', 'العنوان (مثلاً: بيت جدنا 🏠)', pu.title) + H.ta('p_body', 'الكلام', pu.body, 2) +
+      H.lb('الوقت') + H.in('p_at', '', pu.at ? new Date(pu.at - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '', 'datetime-local') +
+      `<div class="note">يوصل لكل اللي فتحوا اللعبة بعد ما تحفظه، فحطه قبل الوقت بيوم أو يومين. وتنبيه «طاقتك تعبّت ⚡» يشتغل لحاله.</div>` + H.save()) +
+    H.card('📲 نافذة «حدّث اللعبة»', 'تطلب من اللي عندهم نسخة قديمة يحدّثون · بأرقام النسخ (1.0.15 = 100)',
+      H.nb('u_latest', '📲 آخر نسخة (تطلب منهم يحدّثون)', '', u.latest || '') + H.nb('u_min', '⛔ أقل نسخة (لازم يحدّثون)', '', u.min || '') +
+      H.lb('الكلام (فاضي = الكلام العادي)') + H.in('u_body', 'فيه نسخة جديدة من بيت جدنا…', u.body) + H.save()) +
+
+    H.sec('🎉 حدث خاص') +
+    H.card('🎉 فلوس الطلبات مضاعفة', 'الطلبات تعطي فلوس ضعف لين اليوم اللي تختاره، ويطلع شريط فوق اللعبة',
+      H.tg('e_on', '🎉 الحدث شغّال', !!ev.on) + H.nb('e_mult', '✖️ كم ضعف', 2, ev.mult ?? 2) + H.lb('لين يوم:') + H.in('e_to', '', dIn(ev.to), 'date') +
+      H.lb('كلام الشريط') + H.in('e_banner', 'فلوس الطلبات ×2 لفترة محدودة! 🎉', ev.banner) + H.save('💾 احفظ الحدث')) +
+    H.card('🎁 هدية لكل اللاعبين', 'كل لاعب ياخذها مرة وحدة، بين اليومين اللي تختارهم',
+      H.in('g_title', 'العنوان (مثلاً: هدية لك 🎁)', g.title) + H.in('g_body', 'الكلام (مثلاً: هذي هدية من بيت جدنا)', g.body) +
+      H.nb('g_coins', '🪙 فلوس', 0, g.coins || '') + H.nb('g_gems', '💎 جواهر', 0, g.gems || '') + H.nb('g_energy', '⚡ طاقة', 0, g.energy || '') +
+      H.lb('من يوم:') + H.in('g_from', '', dIn(g.from), 'date') + H.lb('لين يوم:') + H.in('g_to', '', dIn(g.to), 'date') + H.save('💾 احفظ الهدية')) +
+
+    H.sec('🛠️ أدوات ثانية') +
+    H.fold('🔨 أسعار الترميم', 'رخّص أو غلّي ترميم كل مكان · ١٠٠ = مثل اللعبة · اضغط وتفتح',
+      H.nb('n_taskPct', 'كل الأماكن ٪', 100, n.taskPct) + AREAS.map((a, i) => H.nb('n_tp' + i, (i + 1) + '. ' + a + ' ٪', 100, n['tp' + i])).join('') +
+      `<div class="note">مثلاً ٨٠ = أرخص بـ٢٠٪. إذا شفت اللاعبين يوقفون عند مكان، رخّصه هني.</div>` + H.save()) +
+    H.fold('🎁 العيدية اليومية', 'الهدية اللي ياخذها اللاعب كل يوم يفتح اللعبة · اضغط وتفتح',
+      `<table class="ft"><tr><th>اليوم</th><th>🪙</th><th>⚡</th><th>💎</th><th>🏺</th></tr>${DAILY0.map((d0, i) => { const d = (c.daily || [])[i] || {}; return `<tr><td>${i + 1}</td>${['c', 'e', 'g'].map((k, j) => `<td><input type="number" id="dl_${i}_${k}" placeholder="${d0[j] || ''}" value="${c.daily ? esc(d[k] || '') : ''}"></td>`).join('')}<td><input type="checkbox" id="dl_${i}_b" ${c.daily ? (d.b ? 'checked' : '') : (d0[3] ? 'checked' : '')}></td></tr>`; }).join('')}</table><div class="note">🏺 = غرشة طاقة كبيرة على اللوحة.</div>` + H.save()) +
+    H.fold('🎪 المناسبات', 'سوق الجمعة، مناسبات الخليج، ومناسباتك · اضغط وتفتح',
+      `<h3>🛍️ سوق الجمعة (كل خميس لين السبت)</h3>${msTable('wk', c.weekly, WEEKLY0)}<h3 style="margin-top:14px">🎉 المناسبات اللي باللعبة</h3>` +
+      SEASONS0.map(([id, t]) => H.tg('so_' + id, t, !(c.seasonOff || []).includes(id))).join('') +
+      `<h3 style="margin-top:14px">✍️ مناسباتك</h3><div id="seasonsBox">${(c.seasons || []).map((x, i) => seasonForm(x, i)).join('')}</div><button class="big" id="seasonAdd" style="width:100%;margin-top:8px;background:var(--card2);color:var(--ink)">➕ مناسبة جديدة</button>` + H.save()) +
+    H.fold('🎨 ألوان اللعبة', 'غيّر لون الخلفية أو الأزرار، مثلاً لون خاص بالعيد · اضغط وتفتح',
+      H.tg('col_bg_on', '🖼️ غيّر الخلفية', !!col.bg) + `<input type="color" id="col_bg" value="${col.bg || '#FFF4DE'}" style="width:100%;height:42px;border:0;background:none">` +
+      H.tg('col_main_on', '🔘 غيّر لون الأزرار', !!col.main) + `<input type="color" id="col_main" value="${col.main || '#138A94'}" style="width:100%;height:42px;border:0;background:none">` + H.save()) +
+    H.fold('🛍️ شنو داخل الباقات', 'كم جواهر وطاقة بكل باقة · السعر يتغير من أبل وقوقل بس · اضغط وتفتح',
+      PACKC.map(([id, t, g0, e0]) => `<h3 style="margin-top:10px">${t}</h3>` + H.nb('pk_' + id + '_g', '💎', g0, n['pk.' + id + '.g']) + H.nb('pk_' + id + '_e', '⚡', e0, n['pk.' + id + '.e'])).join('') +
+      H.nb('pk_md', '📅 💎 بطاقة الشهر كل يوم', 20, n.monthDaily) + H.save()) +
+    H.fold('🎟️ أكواد الهدايا', 'سوّ كود وانشره بالإنستقرام، واللاعب يكتبه باللعبة · اضغط وتفتح',
+      `<div id="codesList"><div class="muted">قاعد أجيب الأكواد…</div></div><h3 style="margin-top:14px">➕ كود جديد</h3>` +
+      H.in('k_code', 'الكود بالإنجليزي (مثلاً BEIT2027)', '') + H.nb('k_c', '🪙 فلوس', 0, '') + H.nb('k_g', '💎 جواهر', 0, '') + H.nb('k_e', '⚡ طاقة', 0, '') + H.nb('k_max', 'كم واحد يقدر يستخدمه (0 = بلا حد)', 0, '') +
+      H.lb('من يوم (اختياري):') + H.in('k_from', '', '', 'date') + H.lb('لين يوم (اختياري):') + H.in('k_to', '', '', 'date') + `<button class="big" id="kAdd" style="width:100%;margin-top:8px">🎟️ سوّ الكود</button>`) +
+    H.fold('✏️ غيّر كلام اللعبة', 'تغيّر أي كلمة باللعبة بدون تحديث · اضغط وتفتح',
+      H.lb('كل سطر: الكلام القديم => الجديد') + H.ta('t_lines', 'يلا نبدأ => يلا نلعب', Object.entries(c.t || {}).map(([a, b]) => a + ' => ' + b).join('\n'), 5) + H.save('💾 احفظ الكلام')) +
+    H.fold('🧪 تجربة على نص اللاعبين', 'جرّب أرقام مختلفة على نص اللاعبين وقارن · اضغط وتفتح',
+      H.lb('اسم التجربة (فاضي = ماكو)') + H.in('a_id', 'energy60', ab.id) + H.nb('a_pct', '٪ بالمجموعة b', 50, ab.pct ?? 50) +
+      H.lb('أرقام المجموعة b (كل سطر: الاسم=الرقم)') + H.ta('a_b', 'energyMax=60', Object.entries(ab.b || {}).map(([a, b]) => a + '=' + b).join('\n')) + H.save()) +
+    H.fold('🛑 وقّف اللعبة', 'للطوارئ بس: اللعبة توقف عند الكل وتطلع لهم رسالة · اضغط وتفتح',
+      H.tg('st_on', '🛑 اللعبة موقفة الحين', !!st.on) + H.lb('الكلام') + H.in('st_body', 'نصلّح شي باللعبة 🛠️ ارجع لنا بعد شوي، ولعبتك محفوظة 💛', st.body) +
+      H.nb('st_upTo', 'بس النسخ لين رقم (فاضي = الكل)', '', st.upTo || '') + H.save()) +
+
+    H.sec('💰 فلوسي', 'تفتح لك صفحة الأرباح على طول (لازم تكون مسجل بحساب jsmapps)') +
+    `<div class="links">${[['📺 الدعايات', 'https://apps.admob.com/v2/home'], ['🤖 مبيعات أندرويد', 'https://play.google.com/console/u/0/developers/6613421921818910960/app/4972958456537272892/reporting/finance/revenue'], ['🍎 مبيعات آيفون', 'https://appstoreconnect.apple.com/trends'], ['🍎 فلوس أبل اللي بتوصلك', 'https://appstoreconnect.apple.com/itc/payments_and_financial_reports'], ['🏦 فلوس قوقل اللي بتوصلك', 'https://payments.google.com/']].map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+  const box = el('div'); box.innerHTML = html; m.append(box);
+  box.querySelectorAll('[data-tg]').forEach((b) => (b.onclick = () => b.classList.toggle('on')));
+  box.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => saveCfg(b)));
+  if ($i('m_clear')) $i('m_clear').onclick = async () => { ['m_title', 'm_body', 'm_btn'].forEach((k) => ($i(k).value = '')); saveCfg($i('m_clear')); };
+  const wire = () => { $i('seasonsBox').querySelectorAll('.s_del').forEach((b) => (b.onclick = () => b.closest('[data-sid]').remove())); };
+  $i('seasonAdd').onclick = () => { $i('seasonsBox').insertAdjacentHTML('beforeend', seasonForm({}, Date.now() % 1000)); wire(); };
+  wire();
+  $i('kAdd').onclick = addCode;
+  drawCodes();
+}
+
+// one save for the whole tab: reads every box (the folded ones too) and writes cfg/main
+async function saveCfg(btn) {
+  const val = (id) => $i(id).value.trim();
+  const num = (id) => { const x = val(id); return x === '' ? undefined : Number(x); };
+  const c = {};
+  const setN = (k, x) => { if (x !== undefined && !isNaN(x)) { c.n = c.n || {}; c.n[k] = x; } };
+  NUMS.forEach(([k]) => setN(k, num('n_' + k)));
+  NUMG.forEach(([, , list]) => list.forEach(([k]) => setN(k, num('n_' + k))));
+  ['taskPct', ...AREAS.map((_, i) => 'tp' + i)].forEach((k) => { const x = num('n_' + k); if (x > 0) setN(k, x); });
+  const f = {}; FEATS.forEach(([k]) => { if (!isOn('f_' + k)) f[k] = false; }); if (Object.keys(f).length) c.f = f;
+  {
+    let any = false;
+    const days = DAILY0.map((d0, i) => {
+      const r = { c: num(`dl_${i}_c`), e: num(`dl_${i}_e`), g: num(`dl_${i}_g`), b: $i(`dl_${i}_b`).checked ? 1 : 0 };
+      if (r.c !== undefined || r.e !== undefined || r.g !== undefined || (!!r.b) !== !!d0[3]) any = true;
+      return r;
+    });
+    if (any) c.daily = days.map((r, i) => { const d0 = DAILY0[i]; return r.c !== undefined || r.e !== undefined || r.g !== undefined ? { c: r.c || 0, e: r.e || 0, g: r.g || 0, b: r.b } : { c: d0[0], e: d0[1], g: d0[2], b: r.b }; });
+  }
+  { const w = readMs('wk'); if (w.length) c.weekly = w; }
+  { const off = SEASONS0.map(([id]) => id).filter((id) => !isOn('so_' + id)); if (off.length) c.seasonOff = off; }
+  {
+    const list = [];
+    $i('seasonsBox').querySelectorAll('[data-sid]').forEach((e) => {
+      const id = e.dataset.sid, q = (k) => e.querySelector('.' + k).value.trim();
+      const ms = readMs('sm_' + id);
+      if (q('s_name') && q('s_from') && q('s_to') && ms.length) list.push({ id, name: q('s_name'), emoji: q('s_emoji') || '🎉', ticket: q('s_ticket') || '🎟', blurb: q('s_blurb'), from: dOut(q('s_from')), to: dOut(q('s_to'), true) + 1000, ms });
+    });
+    if (list.length) c.seasons = list;
+  }
+  { const col = {}; if (isOn('col_bg_on')) col.bg = $i('col_bg').value; if (isOn('col_main_on')) col.main = $i('col_main').value; if (Object.keys(col).length) c.col = col; }
+  if (isOn('st_on')) c.stop = { on: true, body: val('st_body'), upTo: num('st_upTo') || 0 };
+  PACKC.forEach(([id]) => ['g', 'e'].forEach((k) => setN('pk.' + id + '.' + k, num('pk_' + id + '_' + k))));
+  setN('monthDaily', num('pk_md'));
+  const rem = { on: isOn('r_on'), hour: num('r_hour') ?? 18, body: val('r_body') };
+  if (!rem.on || rem.hour !== 18 || rem.body) c.rem = rem;
+  const pAt = val('p_at') ? new Date(val('p_at')).getTime() : 0;
+  if (val('p_body') && pAt) c.push = { title: val('p_title'), body: val('p_body'), at: pAt };
+  const m = { title: val('m_title'), body: val('m_body'), btn: val('m_btn') };
+  if (m.body) c.msg = { ...m, id: hash(m) };
+  const g = { title: val('g_title'), body: val('g_body'), coins: num('g_coins') || 0, gems: num('g_gems') || 0, energy: num('g_energy') || 0, from: dOut(val('g_from')), to: dOut(val('g_to'), true) };
+  if (g.coins || g.gems || g.energy) c.gift = { ...g, id: hash(g) };
+  const ev = { on: isOn('e_on'), mult: num('e_mult') || 2, banner: val('e_banner'), to: dOut(val('e_to'), true) };
+  if (ev.on) c.ev = ev;
+  const u = { latest: num('u_latest') || 0, min: num('u_min') || 0, body: val('u_body') || undefined };
+  if (u.latest || u.min) c.upd = u;
+  const t = {}; val('t_lines').split('\n').forEach((l) => { const i = l.indexOf('=>'); if (i > 0) { const a = l.slice(0, i).trim(), b = l.slice(i + 2).trim(); if (a) t[a] = b; } }); if (Object.keys(t).length) c.t = t;
+  const abId = val('a_id');
+  if (abId) {
+    const b = {}; val('a_b').split('\n').forEach((l) => { const i = l.indexOf('='); if (i > 0) { const k = l.slice(0, i).trim(), x = Number(l.slice(i + 1)); if (k && !isNaN(x)) b[k] = x; } });
+    c.ab = { id: abId, pct: num('a_pct') ?? 50, b };
+  }
+  if (c.stop && !(CFG.stop || {}).on && !confirm('اللعبة بتوقف عند كل اللاعبين لين تطفيها. متأكد؟')) return;
+  if (btn) btn.disabled = true;
+  const ok = await act.saveCfg(c);
+  if (btn) btn.disabled = false;
+  if (ok) { CFG = c; toast('انحفظ ✅ — يتغير لما يفتحون اللعبة'); render(); } else toast('ما انحفظ');
+}
+
+async function drawCodes() {
+  const box = $i('codesList'); if (!box) return;
+  if (CODES == null) { CODES = await act.codes().catch(() => []); }
+  const now = Date.now();
+  box.innerHTML = CODES.length ? CODES.slice().sort((a, b) => (b.t || 0) - (a.t || 0)).map((k) => {
+    const gift = [k.coins ? k.coins + ' 🪙' : '', k.gems ? k.gems + ' 💎' : '', k.energy ? k.energy + ' ⚡' : ''].filter(Boolean).join(' + ');
+    const state = k.to && k.to < now ? '⚪ خلص وقته' : k.from && k.from > now ? '⚪ ما بدا' : '🟢';
+    return `<div class="sw"><span>${state} <b style="direction:ltr;unicode-bidi:embed">${esc(k.id)}</b> — ${gift} · استخدموه ${k.n || 0}${k.max ? '/' + k.max : ''}${k.to ? ' · لين ' + dIn(k.to) : ''}</span><button class="del" data-del="${esc(k.id)}" style="margin-inline-start:auto;background:transparent;border:0;font-size:18px">🗑️</button></div>`;
+  }).join('') : '<div class="muted">ماكو أكواد للحين.</div>';
+  box.querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
+    if (!confirm('تحذف الكود ' + b.dataset.del + '؟')) return;
+    try { await act.delCode(b.dataset.del); CODES = null; drawCodes(); toast('انحذف'); } catch (_) { toast('ما انحذف'); }
+  }));
+}
+async function addCode() {
+  const code = $i('k_code').value.trim().toUpperCase().replace(/\s+/g, '');
+  const c = +$i('k_c').value || 0, g = +$i('k_g').value || 0, e = +$i('k_e').value || 0;
+  if (!/^[A-Z0-9\u0600-\u06FF_-]{3,30}$/.test(code)) return toast('الكود من ٣ لين ٣٠ حرف أو رقم، بدون مسافات');
+  if (!c && !g && !e) return toast('حط فلوس أو جواهر أو طاقة');
+  if ((CODES || []).some((k) => k.id === code)) return toast('هالكود موجود');
+  try {
+    await act.addCode(code, { coins: c, gems: g, energy: e, max: +$i('k_max').value || 0, n: 0, from: dOut($i('k_from').value), to: dOut($i('k_to').value, true), t: Date.now() });
+    toast('انسوى ✅ ' + code); ['k_code', 'k_c', 'k_g', 'k_e', 'k_max', 'k_from', 'k_to'].forEach((i) => ($i(i).value = '')); CODES = null; drawCodes();
+  } catch (_) { toast('ما انسوى'); }
+}
+
+// the steps page from before, inside a card (🚦 in الأرقام)
 function frame(m, title, why, which) {
-  m.append(cardH(title, why));
   const f = el('iframe'); f.src = 'admin-more.html?embed=' + which; f.title = title;
   f.style.cssText = 'width:100%;border:0;min-height:600px;background:transparent;display:block';
   addEventListener('message', (e) => { if (e.data && e.data.t === which && e.data.bjH) f.style.height = e.data.bjH + 'px'; });
-  m.append(f);
+  m.append(cardH(title, why), f);
 }
-function stepsTab(m) { frame(m, '🚦 الخطوات', 'وين يوقف اللاعب الجديد خطوة خطوة، ووين وصلوا بالبيت والأماكن', 'steps,game'); }
-function gameTab(m) { frame(m, '🎛️ اللعبة', 'تغيّر باللعبة من هني بدون تحديث: الطاقة والأسعار والمناسبات والتنبيهات والأكواد', 'cfg'); }
 
 // ------------------------------------------------------------ start
 if (DEMO) {
-  act = { load: async () => window.DEMO_DATA, gift: async () => {}, hide: async () => {} };
+  act = { load: async () => window.DEMO_DATA, gift: async () => {}, hide: async () => {}, loadCfg: async () => { CFG = { n: { energyMax: 60 }, f: { codes: false }, ev: { on: true, mult: 2, banner: 'فلوس ×2 🎉', to: Date.now() + 3 * DAY } }; cfgLoaded = true; render(); }, saveCfg: async () => true, codes: async () => [{ id: 'BEIT2027', gems: 20, n: 14, max: 100, t: 1 }], addCode: async () => {}, delCode: async () => {}, purge: async (a, b) => ({ ok: a.length + b.length, bad: 0 }) };
   load();
 } else {
-  const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut }, { getFirestore, collection, getDocs, doc, getDoc, setDoc, arrayUnion }] = await Promise.all([
+  const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut }, { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, arrayUnion }] = await Promise.all([
     import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
     import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
     import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),
@@ -674,6 +954,22 @@ if (DEMO) {
     },
     gift: (uid, g) => setDoc(doc(db, 'pg', uid), { list: arrayUnion({ id: Date.now().toString(36), ...g, t: Date.now() }) }, { merge: true }),
     hide: (uid) => setDoc(doc(db, 'admin', 'hidden'), { ids: [...new Set([...hidden, uid])] }),
+    loadCfg: async () => {
+      try { const d = (await getDoc(doc(db, 'cfg', 'main'))).data(); CFG = d && d.j ? JSON.parse(d.j) : {}; cfgLoaded = true; cfgErr = ''; }
+      catch (e) { cfgErr = e.code || e.message; }
+      if (tab === 'game') render();
+    },
+    saveCfg: (c) => setDoc(doc(db, 'cfg', 'main'), { j: JSON.stringify(c), t: Date.now() }).then(() => true).catch(() => false),
+    codes: async () => (await getDocs(collection(db, 'codes'))).docs.map((d) => ({ id: d.id, ...d.data() })),
+    addCode: (code, v) => setDoc(doc(db, 'codes', code), v),
+    delCode: (code) => deleteDoc(doc(db, 'codes', code)),
+    purge: async (uids, evIds) => {
+      let ok = 0, bad = 0;
+      const del = (path) => deleteDoc(doc(db, ...path)).then(() => ok++).catch(() => bad++);
+      for (const u of uids) { await del(['saves', u]); await deleteDoc(doc(db, 'pg', u)).catch(() => {}); }
+      for (const e of [...new Set(evIds)]) await del(['ev', e]);
+      return { ok, bad };
+    },
   };
   $('#out').onclick = () => signOut(auth);
   getRedirectResult(auth).catch(() => {});
